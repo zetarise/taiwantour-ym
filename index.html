@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>대만여행 가이드 V2.7.1</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#183b39;font:16px/1.6 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:16px}header,section{background:white;border-radius:18px;padding:20px;margin:14px 0}header{background:#123b39;color:white}h1{font-size:30px}h2{font-size:24px;margin:0}h3{font-size:17px}nav{position:sticky;top:0;background:#f5f4ee;padding:10px 0;display:flex;gap:6px;z-index:2;flex-wrap:wrap}nav a,.pill{background:#e1ece8;border-radius:9px;padding:8px 12px;text-decoration:none;color:#16433c}img{width:100%;max-height:300px;object-fit:cover;border-radius:12px}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #e5e8e5;padding:8px 4px;vertical-align:top}td:first-child{width:112px;color:#496761;font-size:13px}a{color:#12645b}small{color:#52665f}.route{background:#e6f0eb;padding:12px;border-radius:10px}section{scroll-margin-top:90px}label{display:block;padding:7px}input{width:19px;height:19px}</style><style>
+.airport-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.airport-options article{padding:12px;border:1px solid #7b9088;border-radius:10px;min-width:0}
+.airport-options h4,.airport-options p{margin:0 0 5px;text-align:left}
+.airport-options details{margin:5px 0 0;padding:4px 0;border:0;background:transparent}
+@media(max-width:640px){.airport-options{grid-template-columns:1fr}}
+@media print{.airport-options{display:block}.airport-options article{break-inside:avoid;margin-bottom:8px}}
+</style>
+<style>
+main > header{padding:12px 16px;margin:6px 0 8px;border-radius:12px}
+main > header h1{margin:3px 0;font-size:clamp(1.28rem,4vw,1.65rem);line-height:1.25}
+main > header p{margin:3px 0;font-size:.9rem}
+.guide-brand{color:#fff;display:flex;align-items:center;gap:6px;font-size:.78rem}
+.guide-brand strong{background:#ddf2ea;color:#123b39;padding:1px 7px;border-radius:6px}
+.guide-location div:empty{display:none}
+.guide-location p{margin:5px 0 0}
+@media screen and (max-width:640px){
+  main > header{padding:8px 11px}
+  main > header p{display:none}
+  nav.mobile-nav{padding:4px 0}
+  main .guide-location{margin:2px 0 6px}
+  main .guide-location a{min-height:40px;padding:0 5px;font-size:.85rem}
+}
+</style>
+
+<style>
+.guide-location{display:none}
+@media screen{
+  .guide-location{display:block;margin:8px 0 12px}
+  .guide-location p{margin:0 0 5px;font-size:.9rem}
+  .guide-location div{display:flex;flex-wrap:wrap;gap:4px 8px}
+  .guide-location a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;color:inherit}
+  .guide-location a[aria-current="page"]{font-weight:700;border-bottom:2px solid currentColor}
+nav a[aria-current="page"],nav a[aria-current="location"],.guide-location a[aria-current="page"]{background:#14564c;color:#fff;border-radius:8px;font-weight:700;text-decoration:none}
+.mobile-menu a[aria-current="page"]{outline:2px solid #14564c;outline-offset:2px}
+.mobile-menu a[aria-current="page"]::after{content:"현재";margin-inline-start:.45em;padding:0 .36em;border-radius:4px;background:#fff;color:#14564c;font-size:.75em}
+.mobile-nav:not(:has(> a[aria-current])) details:has(.mobile-menu a[aria-current="page"]) summary{background:#14564c;color:#fff}
+@media(prefers-color-scheme:dark){
+  nav a[aria-current],.guide-location a[aria-current="page"],.mobile-nav:not(:has(> a[aria-current])) details:has(.mobile-menu a[aria-current="page"]) summary{background:#a9e4d4;color:#123b39}
+  .mobile-menu a[aria-current="page"]{outline-color:#a9e4d4}
+}
+  main>section[hidden],.day-shortcuts{display:none!important}
+}
+@media print{main>section[hidden]{display:block!important}}
+</style>
+
+<style>
+.mobile-nav,.day-shortcuts{display:none}
+@media screen and (max-width: 640px){
+  nav.desktop-nav{display:none}
+  nav.mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:start;z-index:10}
+  .mobile-nav>a,.mobile-nav summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 3px;white-space:nowrap;font-size:.9rem}
+  .mobile-nav summary{cursor:pointer;border:1px solid currentColor;border-radius:10px}
+  .mobile-nav details{margin:0;padding:0;border:0;background:transparent}
+  .mobile-menu{position:absolute;top:100%;inset-inline:0;max-height:65dvh;overflow:auto;background:#f5f4ee;border:1px solid #7b9088;border-radius:12px;padding:10px;box-shadow:0 6px 20px #0003}
+  .mobile-menu h2{font-size:.95rem;margin:8px 0 4px}
+  .mobile-menu>div,.day-shortcuts{display:flex;flex-wrap:wrap;gap:6px}
+  .mobile-menu a,.day-shortcuts a{display:inline-flex;align-items:center;min-height:44px}
+  section[id]{scroll-margin-top:68px}
+}
+@media screen and (max-width:640px) and (prefers-color-scheme:dark){
+  .mobile-menu{background:#152522;color:#e8f4ef}
+}
+</style>
+<main><header><small class="guide-brand">TAIWAN / TRAVEL GUIDE / <strong>V2.7.1</strong></small><h1>대만 3박 4일 여행</h1><p>시먼딩 중심 자유여행 · MRT·버스·기차·택시</p><p>온천 및 전용차량 제외 · 여유로운 일정</p></header><nav class="desktop-nav"><a href="#">홈</a><a href="#taiwan-intro">대만·12월</a><a href="#taiwan-highlights">관광·음식·문화</a><a href="#taiwan-transit">대중교통 이용·요금</a><a href="#overview">전체</a><a href="#arrival-guide">공항과 입국 준비</a><a href="#transport">교통 안내</a><a href="#stay">숙소</a><a href="#d0">DAY 1</a><a href="#d1">DAY 2</a><a href="#d2">DAY 3</a><a href="#d3">DAY 4</a><a href="#prep">준비</a><a href="#luggage-storage">짐 보관소 안내</a><a href="#food-catalog">음식 도감</a><a href="#food">먹거리</a><a href="#budget">비용</a><a href="#taipei-cctv">타이베이 실시간 CCTV</a><a href="#rain">우천</a><a href="travel-guide.pdf">V2.7.1 일정 PDF</a></nav><nav class="mobile-nav" aria-label="휴대폰 메뉴"><a href="#">홈</a><a href="#d0">일정</a><a href="#arrival-guide">교통</a><a href="#stay">숙소</a><details><summary>메뉴 ☰</summary><div class="mobile-menu"><h2>일정·이동</h2><div><a href="#overview">전체</a><a href="#d0">DAY 1</a><a href="#d1">DAY 2</a><a href="#d2">DAY 3</a><a href="#d3">DAY 4</a><a href="#arrival-guide">공항과 입국 준비</a><a href="#transport">교통 안내</a><a href="#taiwan-transit">대중교통 이용·요금</a><a href="#stay">숙소</a><a href="#luggage-storage">짐 보관소 안내</a></div><h2>여행 정보·먹거리</h2><div><a href="#taiwan-intro">대만·12월</a><a href="#taiwan-highlights">관광·음식·문화</a><a href="#food-catalog">음식 도감</a><a href="#food">먹거리</a><a href="#budget">비용</a></div><h2>준비·날씨</h2><div><a href="#prep">준비</a><a href="#rain">우천</a><a href="#taipei-cctv">타이베이 실시간 CCTV</a><a href="travel-guide.pdf">V2.7.1 일정 PDF</a></div></div></details></nav><div class="guide-location" aria-label="현재 위치"><div></div><p aria-live="polite"></p></div><section id="taiwan-intro">
+  <h2>대만과 12월 여행</h2>
+  <p>대만은 동아시아의 섬. 타이베이 도심과 야시장부터 산지와 해안까지 한 여행에서 둘러볼 수 있음.</p><ul><li><strong>공용 표기</strong> · 번체 중국어가 중심</li><li><strong>통화</strong> · 신타이완달러(NT$)</li><li><strong>현지 시간</strong> · 한국보다 1시간 느림</li><li><strong>현금</strong> · 소규모 가게와 야시장을 위해 소액 현금도 준비</li></ul>
+  <ul><li>12월 타이베이와 북부는 한국보다 대체로 온화하지만 비와 바람이 겹치면 쌀쌀합니다</li><li>단수이 강변과 지우펀에서는 얇은 옷을 겹쳐 입고 방수 겉옷, 접이식 우산, 미끄럼 방지 신발을 챙기기</li><li>비가 강하면 지우펀 돌계단 대신 실내 일정을 선택하고, 단수이 일몰은 당일 구름과 바람을 보고 결정</li></ul>
+  <p><a href="https://eng.taiwan.net.tw/m1.aspx?sNo=0002004">대만 관광청 기후·지리</a> · <a href="https://www.cwa.gov.tw/V8/E/">대만 중앙기상서 예보</a></p>
+
+<h3>대만달러 환율</h3>
+<p>이 가이드의 예산·괄호 환산 기준은 <strong>1 TWD = 45원</strong>입니다.
+예를 들어 100 TWD는 약 4,500원, 1,000 TWD는 약 45,000원.
+실제 결제 시에는 카드·환전 수수료와 적용 환율이 달라질 수 있음.
+<a href="https://wise.com/kr/currency-converter/twd-to-krw-rate">실시간 참고 환율</a> · <a href="#trip-tools">환율 계산기</a></p>
+</section>
+<section id="taiwan-highlights">
+  <h2>관광·음식·문화</h2>
+  <h3>대표 관광지</h3>
+  <ul><li>타이베이 101은 도심 전망, 용산사는 사원 건축과 생활 신앙, 국립고궁박물원은 중국 미술과 공예를 보기 좋음</li><li>북부 근교의 단수이는 강변 산책, 지우펀은 산비탈 골목과 찻집, 스펀은 철도 마을로 유명합니다</li><li>대만의 다른 지역으로는 타이난의 옛 거리와 사원, 난터우의 르웨탄 호수가 대표적</li></ul>
+  <h3>대표 음식</h3><p><a href="#food-catalog">음식도감에서 음식·식당 찾기</a></p>
+  <p>우육면은 쇠고기 국수, 루러우판은 간장에 졸인 돼지고기를 얹은 밥. 샤오롱바오, 굴전, 후추빵, 버블티도 대표적. 스린 야시장에서는 여러 메뉴를 조금씩 나눠 먹기 좋음.</p>
+  <h3>현지 문화와 예절</h3>
+  <p>사원에서는 참배 동선을 비워 두고 촬영 안내를 따르기. 찻집에서는 우롱차를 여러 번 우려 마시는 방식을 경험할 수 있음. MRT 개찰구 안에서는 음식과 음료 섭취를 피하고, 승객이 내린 뒤 탑승.</p>
+  <p><a href="https://eng.taiwan.net.tw/">대만 관광청</a> · <a href="https://eng.taiwan.net.tw/m1.aspx?sNo=0002040">야시장 안내</a></p>
+
+<h3>숙소 호스트 추천 · 일정에 여유가 있을 때</h3>
+<ul><li><strong>다다오청 선착장·디화 거리·샤하이 청황묘:</strong> 강변 산책과 전통 거리·사원을 함께 둘러보기 좋음. 선착장 먹거리 구역은 야외 좌석이 많아 비가 오면 방문 여부를 조정.</li>
+<li><strong>화산1914 문화창의산업원구·타이베이 동물원:</strong> 기존 일정에 여유가 있을 때 선택할 시내 방문 후보.</li>
+<li><strong>산허 야시장:</strong> 타이베이차오역 근처 야시장. 호스트는 고구마볼과 닭튀김을 추천합니다.</li>
+<li><strong>기존 일정과 겹치는 추천:</strong> 단수이 라오제에서 강변 산책과 간식, 지우펀 라오제에서 홍등 야경과 찻집을 즐겨 보기.</li></ul>
+</section>
+<section id="taiwan-transit">
+  <h2>대중교통 이용·요금</h2>
+  <p>이지카드(悠遊卡)는 1인 1장씩 준비하고, MRT 역이나 편의점에서 충전. 아래 요금은 성인 1인 편도 기준.</p>
+  <h3>타이베이 MRT · NT$20~65 (약 900~2,925원)</h3>
+  <p>노선 색과 종착역 방향을 확인하고 개찰구에서 들어갈 때와 나올 때 모두 태그합니다. 시먼역은 파란색 BL선과 초록색 G선, 단수이와 타이베이 101은 빨간색 R선을 이용합니다. <a href="https://english.metro.taipei/cp.aspx?n=BECC2E7AC426F659&amp;s=0EE224E8BA770C16">MRT 공식 이용·요금 안내</a></p>
+  <h3>타이베이·신베이 시내버스 · 1구간 NT$15 (약 675원)</h3>
+  <p>정류장에서 노선 번호와 방향을 확인하고 버스가 오면 손을 들어 탑승 의사를 표시. 승차와 하차 때 모두 태그하고 내리기 전에 하차벨을 누릅니다. 여러 구간을 지나거나 거리 비례 노선을 이용하면 요금이 달라질 수 있음. 지우펀에서 돌아오는 965번은 노선 조회에서 승하차 정류장과 요금을 확인. <a href="https://english.dot.gov.taipei/News_Content.aspx?n=12DFD817E03760F3&amp;s=800B99FC8CD0F78B">시내버스 이용 안내</a> · <a href="https://ebus.gov.taipei/">버스 노선 조회</a></p>
+  <h3>타오위안 공항철도 · A1↔A12 NT$160 (약 7,200원)</h3>
+  <p>A1 타이베이 메인역에서 출발하며 A12는 제1터미널, A13은 제2터미널. 항공편 터미널을 확인하고 급행 또는 일반열차를 선택. 카드나 단일 승차권으로 개찰구를 통과합니다. <a href="https://www.tymetro.com.tw/tymetro-new/tw/_pages/service/FAQ.php?page=5">공항철도 공식 요금 안내</a></p>
+  <h3>대만철도(TRA) · 거리와 열차 종류별 요금</h3>
+  <p>스펀으로 갈 때는 타이베이에서 루이팡(瑞芳)까지 이동한 뒤 핑시선으로 갈아탑니다. 구간차는 해당 역에서 교통카드 이용 가능 여부를 확인하고, 지정석 열차는 필요한 승차권을 구매. 출발 전 타이베이→루이팡, 루이팡→스펀 두 구간의 운행과 운임을 확인. <a href="https://www.railway.gov.tw/tra-tip-web/tip/tip001/tip112/gobytime?lang=EN_US">TRA 시간표·요금 조회</a></p>
+</section>
+<section id="overview"><h2>전체 일정</h2><table><tr><td>DAY 1</td><td>용산사·보피랴오(선택)·시먼딩</td></tr><tr><td>DAY 2</td><td>중정기념당 10:00 의장대·단수이·스린 야시장 저녁</td></tr><tr><td>DAY 3</td><td>오전 시먼딩·오후 예류·스펀·지우펀 야경투어</td></tr><tr><td>DAY 4</td><td>11:00 체크아웃·타이베이 101 주변·귀국</td></tr></table><div class="day-shortcuts" aria-label="일별 일정"><a href="#d0">1일차</a><a href="#d1">2일차</a><a href="#d2">3일차</a><a href="#d3">4일차</a></div></section>
+<section id="arrival-guide"><h2>공항과 입국 준비</h2>
+<h3>타오위안공항에서 시먼딩까지</h3>
+<ol><li>기내에서 항공편의 실제 도착 터미널을 확인. 입국 심사, 수하물 수령, 세관을 거쳐 도착층으로 이동합니다.</li>
+<li>현금이나 데이터가 필요하면 도착 터미널의 공식 시설 목록에서 환전소·ATM·통신사 카운터 운영시간을 확인.</li>
+<li>공항철도는 T1 A12 또는 T2 A13에서 A1 타이베이 메인역까지 이용합니다. 열차의 종착역 방향과 급행·일반 표시를 확인. A1에서 시먼 방면 MRT나 택시로 갈아탑니다.</li>
+<li>일반 택시는 공항 지정 승강장을 이용. 공식 공항 안내는 T1 1층 12번 출구, T2 1층 26번 출구 맞은편 차로를 안내합니다.</li></ol>
+<p><a href="https://www.taoyuan-airport.com/transportation?lang=en_US">공항 교통·택시</a> · <a href="https://www.taoyuan-airport.com/Airport_MRT?lang=en_US">터미널별 공항철도 동선</a></p>
+<h3>이지카드·환전·데이터</h3>
+<ul><li>이지카드를 온라인으로 살 때 카드 발급비와 충전 잔액을 구분하고, 이용일과 터미널이 바우처 수령 조건에 맞는지 확인.</li>
+<li>현장에서는 공항 안내 또는 MRT 역 창구에서 구매·충전 가능 여부를 확인. 각자 한 장을 쓰고 MRT와 시내버스는 승하차 때 같은 카드를 태그합니다.</li>
+<li>ATM 인출 시 카드 발급사와 현지 ATM 수수료를 함께 확인. 원화 환산을 제시해도 실제 결제 통화와 수수료를 확인한 후 승인.</li>
+<li>유심·eSIM은 단말기 지원 여부, 기간, 데이터·테더링 조건을 비교. eSIM 설치 안내를 미리 저장하고 현지에서는 데이터 회선을 여행용으로 선택.</li></ul>
+<p><a href="https://www.easycard.com.tw/en/">이지카드 공식 안내</a> · <a href="https://www.taoyuan-airport.com/">공항 시설 및 통신 카운터</a></p>
+<h4 id="easycard-online">이지카드 온라인 구매 · 클룩 공항 수령</h4>
+<ol>
+<li><a href="https://www.klook.com/activity/5777-public-transport-easycard-taipei/">클룩 이지카드 예약</a> → 도착지 ‘타오위안 국제공항(TPE)’과 교환일 선택. 12월 20일 도착편의 터미널과 수령처 영업시간 확인.</li>
+<li>무충전 카드, NT$200 (약 9,000원) (약 9,000원), NT$400 (약 18,000원) (약 18,000원) 선충전 옵션 중 선택. 표시된 충전액은 카드 잔액. 가족 4명이 각자 쓸 경우 수량 4장. 카드만 필요하면 ‘SIM 없음’ 선택.</li>
+<li>결제 화면에서 카드와 충전액이 포함된 최종 결제액, 수령 조건, 취소 조건 확인. 결제 후 예약 상세의 전자 바우처를 휴대폰에 저장.</li>
+<li>입국과 짐 수령 후 <strong>Unite Traveler</strong> 카운터에서 바우처 제시 후 교환. <strong>T1</strong> 도착홀에서 왼쪽 끝 · <strong>T2</strong> 도착홀 오른쪽. 수령 위치와 운영시간은 발급된 바우처 기준.</li>
+<li>무충전 카드는 탑승 전에 충전. 선충전 카드는 잔액 확인 후 사용. 추가 충전은 <a href="https://www.easycard.com.tw/en/introduction?id=2">MRT 역이나 이지카드 표시 편의점</a> 이용.</li>
+</ol>
+<h3>대만 온라인 입국카드(TWAC)</h3>
+<ul><li>공식 안내에 따라 입국 3일 전부터 작성할 수 있음</li><li>12월 20일 도착 계획이면 12월 18일에 가족의 제출 상태를 함께 점검</li><li>여권 영문명, 항공편과 현지 체류 정보를 준비한 뒤 공식 사이트에서 가족·동행자 등록 안내를 확인</li><li>제출 확인 이메일을 보관하고 오기재 시 공식 수정 기능을 확인</li></ul>
+<p><a href="https://twac.immigration.gov.tw/">TWAC 작성</a> · <a href="https://twac.immigration.gov.tw/files/UserManual_Eng.pdf">공식 사용설명서</a></p>
+<h3>교통 앱과 차량 호출</h3>
+<ul><li>지도 앱에는 숙소 생활권과 당일 이동지점을 저장하고, 열차·버스 막차는 운영사에서 확인</li><li>차량 호출은 앱에서 표시하는 픽업 위치와 예상 금액을 확인한 뒤 이용</li><li>차량 번호판을 대조하고 짐이 많으면 차종과 적재 가능 여부를 먼저 확인</li></ul>
+<p><a href="https://english.metro.taipei/">타이베이 MRT</a> · <a href="https://ebus.gov.taipei/">타이베이 버스</a> · <a href="https://www.railway.gov.tw/">대만철도</a> · <a href="https://www.uber.com/global/en/airports/tpe/">Uber 공항 이용 안내</a></p>
+
+<h3 id="airport-transfer">타오위안공항 ↔ 시먼 숙소 교통편 비교</h3>
+<p>성인 4명, 캐리어 4개 기준의 편도 비교. 원화는 NT$1당 45원으로 환산함.</p>
+<div class="airport-options"><article><h4>공항철도 + MRT</h4><p><strong>NT$720 (약 32,400원)</strong></p><p>도로 정체 영향 없음 · 메인역에서 MRT 환승</p><details><summary>이동 동선·요금 자세히</summary><p>A12/A13 ↔ A1 타이베이 메인역 ↔ 시먼역 BL11 ↔ 숙소 도보 약 500m</p><p>NT$720 (약 32,400원)<br>1인 NT$180 (약 8,100원)</p><p>도로 정체 영향이 없음. 공항철도 급행 구간은 약 35~39분.</p><p>A1에서 MRT까지 도보 환승이 필요하고, 시먼역에서 짐을 끌고 이동합니다. 첫차·막차를 확인.</p></details></article><article><h4>국광 1819 버스 + MRT</h4><p><strong>NT$612~736 (약 27,540~33,120원)</strong></p><p>짐칸 이용 가능 · 도로 정체와 배차 영향</p><details><summary>이동 동선·요금 자세히</summary><p>공항 ↔ 타이베이 버스터미널 ↔ 시먼역 BL11 ↔ 숙소 도보</p><p>T2 공항발 공개가 기준 NT$612~736 (약 27,540~33,120원)<br>1인 NT$153~184 (약 6,885~8,280원)</p><p>짐칸을 이용할 수 있고, 저렴한 좌석 유형을 이용하면 철도보다 비용이 낮음. 1819 버스 구간은 공항 안내 기준 약 55분.</p><p>도로 정체와 배차 영향을 받음. 표의 금액은 T2→타이베이 터미널 성인 버스 운임에 시먼행 MRT 운임을 더한 값. T1 이용 시와 귀국편은 해당 방향의 운임·승차장·배차를 확인.</p></details></article><article><h4>일반 택시</h4><p><strong>차량 미터요금 + 통행료</strong></p><p>숙소 앞까지 직행 · 공항 지정 택시는 24시간</p><details><summary>이동 동선·요금 자세히</summary><p>공항 지정 승차장 ↔ 숙소 앞</p><p>차량 1대 미터요금 + 고속도로 통행료<br>승차 전 예상 총액 문의</p><p>환승 없이 이동합니다. 공항 지정 택시는 24시간 이용할 수 있음.</p><p>교통량에 따라 시간과 요금이 달라짐. 4인과 캐리어 4개를 한 차에 실을 수 있는지 먼저 확인.</p></details></article><article><h4>사전 예약 공항 픽업·샌딩</h4><p><small>에어비앤비 숙소 호스트 추천 · 메모트래블</small></p><p>잊지 말고 렉스의 친구라고 말씀해주세요</p><p><strong>차량 1대 NT$1,400부터 (약 63,000원)</strong></p><p>차종과 승하차 장소 사전 지정 · 환승 없음</p><details><summary>이동 동선·요금 자세히</summary><p>공항 ↔ 숙소 앞</p><p>차량 1대 NT$1,400부터 (약 63,000원)<br>픽업·샌딩 각각 같은 시작가</p><p>차량 크기와 승하차 장소를 사전에 정할 수 있고, 짐을 든 채 환승할 필요가 없음.</p><p>4인·캐리어 4개를 위한 차종과 야간·대기 비용을 포함한 실제 총액은 별도 견적이 필요함. <a href="#private-car">호스트 추천 업체 연락처</a></p></details></article></div>
+<p>표의 철도·버스 시간은 해당 구간의 탑승 시간. 숙소까지는 대기, 환승, 도보 시간을 더하기. <a href="https://www.taoyuan-airport.com/Airport_MRT?lang=en_US">공항철도</a> · <a href="https://www.metro.taipei/cp.aspx?n=ECEADC266D7120A7&amp;s=A965100AF27E50FF">타이베이 MRT 운임</a> · <a href="https://www.taoyuan-airport.com/buses?lang=en_US">1819 운행 안내</a> · <a href="https://www.taiwanbus.tw/eBUSPage/json/TMSQuery.aspx?app=true&amp;routedata=181902">1819 T2 출발 요금표</a> · <a href="https://www.taoyuan-airport.com/Taxi?lang=en_US">공항 택시</a></p>
+
+<div id="private-car">
+<h3>호스트 추천 · 공항 픽업·샌딩과 전용 차량 투어</h3>
+<p>공항 이동과 차량 대절 업체 · 메모트래블(千旺租賃有限公司)</p>
+<ul>
+<li><a href="https://memotravel.rezio.shop/zh-CN/product/GOHOME">공항 픽업 · 타오위안공항 → 타이베이</a> 편도 NT$1,400부터 (약 63,000원)</li>
+<li><a href="https://memotravel.rezio.shop/vi-VN/product/TYO-service">공항 샌딩 · 타이베이 → 타오위안공항</a> 편도 NT$1,400부터 (약 63,000원)</li>
+<li>픽업과 샌딩을 한 번씩 이용할 때의 시작가 합계는 NT$2,800 (약 126,000원).</li>
+<li><a href="https://memotravel.rezio.shop/en-US/product/VVSLWC">타이베이·근교 맞춤 차량 4·6·8시간</a> 차량 1대 NT$4,500부터 (약 202,500원). 예류·스펀·지우펀 세 곳은 8시간 옵션의 후보지. 8시간 실제 요금과 지우펀 야경까지 가능한지 별도 확인.</li>
+<li><a href="https://memotravel.rezio.shop/en-US/product/TPE6H-JIUFEN">스펀·스펀폭포·지우펀 6시간</a> 차량 1대 NT$4,500부터 (약 202,500원). <a href="https://memotravel.rezio.shop/zh-TW">공식 상품 목록의 시작가</a>입니다.</li>
+</ul>
+<ul><li>공개 판매 시작가는 가이드 기준 환율 NT$1당 45원으로 환산함</li><li>4인과 캐리어 4개를 실을 차량의 총액은 날짜·시간·차종에 따라 별도 확인</li><li>견적 요청 시 이용일, 항공편, 승하차 장소, 짐 개수, 희망 코스와 기사 언어를 적고 야간·대기·연장 비용을 함께 확인</li></ul>
+
+
+<p><a href="https://memotravel.rezio.shop/en-US/about">공식 회사 정보와 이메일</a></p>
+</div>
+</section>
+<section id="transport"><h2>교통 안내</h2><ul><li>공항철도 A1 타이베이 메인역 ↔ 공항: 급행 이용, 터미널 확인</li><li>시먼역은 BL/G선</li><li>단수이는 R선, 젠탄역에서 야시장 도보 이동</li><li>루이팡은 TRA, 스펀은 핑시선 또는 택시, 지우펀에서 965번 버스</li><li>만석 시 루이팡역으로 택시 후 TRA 이용</li></ul><p>4인 계획 예산: 공항 왕복 8만 원, 시내 7만 원, 근교 10만 원. 구간별 실제 요금 및 시간표 미확인. 이지카드 1인 1장.</p></section>
+<section id="stay"><h2>숙소 · 타이베이 시먼</h2>
+  <table><tbody>
+  
+  <tr><th scope="row">동네</th><td>대만 타이베이시 완화구(萬華區) 시먼리(西門里), 시먼딩 생활권</td></tr>
+  <tr><th scope="row">위치</th><td>타이베이시 완화구 시먼 생활권</td></tr>
+  <tr><th scope="row">가까운 MRT역</th><td>시먼역(西門站, Ximen) · 반난선 BL11 / 쑹산신뎬선 G12 · 숙소 소개 기준 약 500m</td></tr>
+  <tr><th scope="row">이용 일정</th><td>12월 20일(일) 15:00 체크인 · 12월 23일(수) 11:00 체크아웃 · 3박, 대만 현지시간</td></tr>
+  <tr><th scope="row">객실 구성</th><td>독채형 아파트 · 침실 1개 · 더블베드 3개 · 욕실 1개 · 최대 6명</td></tr>
+  <tr><th scope="row">가족 4인 침대 배치</th><td>더블베드 1개를 두 명이 사용하고 나머지 두 침대를 한 명씩 사용. 별도 침실이 필요한 경우 구조 확인</td></tr>
+  <tr><th scope="row">편의시설</th><td>엘리베이터·세탁기·전자레인지·비데(숙소 소개 기준)</td></tr>
+  <tr><th scope="row">이용규칙</th><td>반려동물 동반 불가 · 흡연 금지(베이핑·전자담배 포함)</td></tr>
+  </tbody></table>
+<h3>공항에서 찾아가기</h3>
+<ol>
+<li>타오위안공항 T1(A12) 또는 T2(A13)에서 공항철도로 A1 타이베이 메인역까지. A1→A12 기준 성인 1인 편도 NT$160 (약 7,200원).</li>
+<li><strong>캐리어가 많으면:</strong> A1에서 지상 택시 승차장 안내를 따라 이동. 예약 주소를 기사에게 보여주고 건물 번호를 대조.</li>
+<li><strong>MRT로 이동하면:</strong> A1에서 공항철도 개찰구를 나온 뒤 MRT 반난선(BL) 표지판을 따라 타이베이 메인역으로 이동. 딩푸·용닝 방면 한 정거장인 시먼역(BL11)에서 하차합니다. 숙소 소개 기준 시먼역에서 약 500m이며, 출구는 가족용 지도 경로에서 확인.</li>
+</ol>
+<p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Taipei+Main+Station&amp;destination=Ximen+Station%2C+Taipei&amp;travelmode=transit">구글 지도 · 메인역에서 시먼역까지</a>
+ · <a href="https://www.travel.taipei/en/attraction/details/1694">시먼딩 지역 소개</a></p>
+<h3>첫날 도착과 마지막 날 짐 처리</h3>
+<ul><li><strong>12월 20일 점심 무렵:</strong> 12시 이후 짐 보관 가능 안내가 있었으나, 이용 당일 짐을 맡길 정확한 장소와 절차를 호스트에게 먼저 확인. 불가하면 메인역 보관소를 대안으로 이용.</li>
+<li><strong>15:00 이후:</strong> Airbnb 예약 화면은 체크인 방법을 호스트에게 문의하도록 안내합니다. 건물 입구 사진, 이용 층·호수, 열쇠 수령 및 엘리베이터 이용 방법을 출발 전에 확인.</li>
+<li><strong>12월 23일:</strong> 10:45~11:00 체크아웃. 예약상 마감 11:00. 퇴실 후 타이베이 메인역에 짐 보관. 열쇠 반납과 퇴실 절차는 호스트 안내 기준.</li></ul>
+
+</section>
+<section id="d0"><small>DAY 1 · 12.20 일</small><h2>숙소 주변 관광</h2><h3>방문지 한눈에 보기</h3><ul><li><strong>용산사</strong> · 완화의 전통 사찰. 용 조각이 장식된 지붕과 현지인들이 참배하는 모습<br><a href="https://www.travel.taipei/en/attraction/details/487/" target="_blank" rel="noopener" aria-label="용산사 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Lungshan+Temple%2C+Taipei" aria-label="용산사 구글 지도">구글 지도</a></li><li><strong>보피랴오 역사거리 · 선택</strong> · 용산사 근처의 옛 상점가. 붉은 벽돌 건물과 아케이드가 남은 짧은 산책 코스<br><a href="https://travel.taipei/en/attraction/details/506" target="_blank" rel="noopener" aria-label="보피랴오 역사거리 · 선택 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bopiliao+Historic+Block%2C+Taipei" aria-label="보피랴오 역사거리 · 선택 구글 지도">구글 지도</a></li><li><strong>시먼딩</strong> · 시먼역 주변의 번화가. 저녁 식사, 길거리 간식, 쇼핑과 거리 구경<br><a href="https://www.travel.taipei/en/attraction/details/1694" target="_blank" rel="noopener" aria-label="시먼딩 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ximending%2C+Taipei" aria-label="시먼딩 구글 지도">구글 지도</a></li></ul><figure style="margin:12px 0"><img alt="시먼딩 (인터넷 연결 필요)" loading="lazy" src="https://static-cdn.nextapple.tw/prod/2026-03/6770F7E986691F480763F3291383E1F3/ca97abd21878382fbaa9fd5cd9407837_1280.jpeg"/><figcaption><a href="https://news.nextapple.com/life/20260310/6770F7E986691F480763F3291383E1F3">시먼딩 · 사진 출처 / 원문</a></figcaption></figure><p class="route">공항 → A1 메인역 → 택시 → 숙소 → 용산사 → 보피랴오 → 숙소 → 시먼딩</p><table><tr><td>05:00</td><td>인천공항 T2 도착</td></tr><tr><td>05:00~07:20</td><td>출국 수속·아침</td></tr><tr><td>08:00</td><td>인천 출발</td></tr><tr><td>09:50</td><td>타오위안 도착</td></tr><tr><td>10:00~11:20</td><td>입국 수속·환전·이지카드</td></tr><tr><td>11:20~12:30</td><td>공항철도+택시, 숙소 이동</td></tr><tr><td>12:30~12:40</td><td>숙소 짐 보관 (12시 이후)</td></tr><tr><td>12:40~14:00</td><td>삼미식당 등 점심</td></tr><tr><td>14:00~15:00</td><td>용산사 (도보·MRT)</td></tr><tr><td>15:00~15:40</td><td>보피랴오 (선택, 도보)</td></tr><tr><td>15:40~17:30</td><td>셀프 체크인 및 휴식 (15시 이후)</td></tr><tr><td>17:30~19:00</td><td>시먼딩 저녁</td></tr><tr><td>19:00~20:30</td><td>쇼핑·거리 관광</td></tr><tr><td>20:30 이후</td><td>숙소 휴식</td></tr></table><h3>맛집과 먹거리</h3><p>삼미식당(三味食堂) 연어초밥 / 아종면선(阿宗麵線) 곱창국수 / 행복당 버블티</p><h3>지도 바로가기</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Longshan%20Temple%20Taipei%20Taiwan">Longshan Temple Taipei ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Bopiliao%20Historical%20Block%20Taiwan">Bopiliao Historical Block ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ximending%20Taipei%20Taiwan">Ximending Taipei ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=San%20Wei%20Restaurant%20Taipei%20Taiwan">San Wei Restaurant Taipei ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ay%20Chung%20Flour%20Rice%20Noodle%20Taiwan">Ay Chung Flour Rice Noodle ↗</a></p><p><strong>여행 팁:</strong> 12시 이후 짐 보관 가능 안내; 세부 절차는 호스트 확인. 피곤하면 보피랴오 생략.</p></section><section id="d1"><small>DAY 2 · 12.21 월</small><h2>중정기념당·단수이·스린 야시장</h2><h3>방문지 한눈에 보기</h3><ul><li><strong>중정기념당·자유광장</strong> · 흰색 기념당과 넓은 광장. 오전 10:00 야외 의장대 시범<br><a href="https://www.travel.taipei/en/attraction/details/445/" target="_blank" rel="noopener" aria-label="중정기념당·자유광장 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Chiang+Kai-shek+Memorial+Hall%2C+Taipei" aria-label="중정기념당·자유광장 구글 지도">구글 지도</a></li><li><strong>단수이 라오제</strong> · 단수이역에서 이어지는 옛 상점 거리. 아게이와 어묵탕 등 지역 먹거리<br><a href="https://newtaipei.travel/en/attractions/detail/111451" target="_blank" rel="noopener" aria-label="단수이 라오제 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tamsui+Old+Street%2C+New+Taipei+City" aria-label="단수이 라오제 구글 지도">구글 지도</a></li><li><strong>홍마오청 · 선택</strong> · 단수이강을 내려다보는 옛 요새. 붉은 요새 건물과 옛 영국 영사관<br><a href="https://newtaipei.travel/en/attractions/detail/111530" target="_blank" rel="noopener" aria-label="홍마오청 · 선택 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Fort+San+Domingo%2C+Tamsui" aria-label="홍마오청 · 선택 구글 지도">구글 지도</a></li><li><strong>단수이 강변</strong> · 라오제 바깥쪽 강변 산책로. 카페에 들르거나 물 너머로 지는 해 감상<br><a href="https://newtaipei.travel/en/attractions/detail/111430" target="_blank" rel="noopener" aria-label="단수이 강변 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tamsui+Golden+Riverside%2C+New+Taipei+City" aria-label="단수이 강변 구글 지도">구글 지도</a></li><li><strong>스린 야시장</strong> · 젠탄역에서 접근하는 저녁 시장. 닭튀김·굴전 등 먹거리와 노점 구경<br><a href="https://travel.taipei/en/attraction/details/1692" target="_blank" rel="noopener" aria-label="스린 야시장 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Shilin+Night+Market%2C+Taipei" aria-label="스린 야시장 구글 지도">구글 지도</a></li></ul><figure style="margin:12px 0"><img alt="단수이 강변 (인터넷 연결 필요)" loading="lazy" src="https://jp.taiwan.net.tw/pic.ashx?qp=1%2Fbig_scenic_spots%2Fpic_11375_14.jpg&amp;sizetype=3"/><figcaption><a href="https://jp.taiwan.net.tw/m1.aspx?id=A12-00322&amp;sNo=0003016">단수이 강변 · 사진 출처 / 원문</a></figcaption></figure><p class="route">시먼 G → 중정기념당 → R선 단수이행 → 단수이 → 젠탄(스린 야시장) → 중산 G 환승 → 시먼</p><table><tr><td>08:30~09:20</td><td>기상·아침</td></tr><tr><td>09:20~09:45</td><td>시먼역에서 MRT 녹선으로 중정기념당역 이동</td></tr><tr><td>09:45~10:00</td><td>기념당 정면 계단 아래 민주대로 시범 장소 도착</td></tr><tr><td>10:00~10:15</td><td>야외 의장대 순찰·훈련 시범</td></tr><tr><td>10:15~11:00</td><td>중정기념당·자유광장 관람</td></tr><tr><td>11:00~12:00</td><td>MRT 적선 단수이행으로 이동</td></tr><tr><td>12:00~13:00</td><td>단수이 점심</td></tr><tr><td>13:00~14:00</td><td>단수이 라오제</td></tr><tr><td>14:00~15:00</td><td>홍마오청 (선택, 도보·택시)</td></tr><tr><td>15:00~16:30</td><td>강변 산책·카페</td></tr><tr><td>16:30~17:20</td><td>일몰 감상</td></tr><tr><td>17:20~18:10</td><td>젠탄역 이동 (MRT)</td></tr><tr><td>18:10~20:30</td><td>스린 야시장 저녁·관광</td></tr><tr><td>20:30~21:10</td><td>숙소 복귀 (MRT)</td></tr></table><h3>맛집과 먹거리</h3><p>단수이 아게이·어묵탕 / 스린 야시장 닭튀김·큐브 스테이크·굴전·후추빵·고구마볼·버블티</p><h3>지도 바로가기</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Chiang%20Kai-shek%20Memorial%20Hall%20Taiwan">중정기념당 ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Tamsui%20Old%20Street%20Taiwan">Tamsui Old Street ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Fort%20San%20Domingo%20Taiwan">Fort San Domingo ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Shilin%20Night%20Market%20Taiwan">Shilin Night Market ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Jiantan%20Station%20Taiwan">Jiantan Station ↗</a></p><p><strong>여행 팁:</strong> 홍마오청 운영 확인. 야시장 4인 NT$1,000~1,500 (약 45,000~67,500원) 추정.</p><p>의장대 시범은 야외 행사. 우천이나 현장 사정에 따라 변경 가능. <a href="https://file.moc.gov.tw/Download.ashx?n=W%2BS4reato%2Be0gOW%2FteWggl0g6Jed5paH5rS75YuV57Ch6KiKXzEwLTEy5pyI5Lu9X%2Bmbu%2BWtkOaqlC5wZGY%3D&amp;u=LzAwMS9VcGxvYWQvNTMxL3JlbGZpbGUvMTQ0MjQvMjI0MTEyLzM2MzdlNDhjLWY1NTAtNGJiMS05OTk5LWIyZjEyYjY5NzA3Ny5wZGY%3D#page=6">중정기념당 공식 관람 안내</a></p></section>
+<section id="d2"><small>DAY 3 · 12.22 화 · 대만 현지시간</small>
+<h2>오전 시먼딩 · 오후 예류·스펀·지우펀 야경투어</h2><h3>방문지 한눈에 보기</h3><ul><li><strong>시먼딩 · 오전</strong> · 숙소 주변 상권. 투어 출발 전 아침, 카페, 가벼운 쇼핑<br><a href="https://www.travel.taipei/en/attraction/details/1694" target="_blank" rel="noopener" aria-label="시먼딩 · 오전 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ximending%2C+Taipei" aria-label="시먼딩 · 오전 구글 지도">구글 지도</a></li><li><strong>예류 지질공원</strong> · 바닷바람과 파도에 깎인 기암이 모인 해안 공원. 여왕머리와 버섯바위<br><a href="https://newtaipei.travel/en/attractions/detail/111495" target="_blank" rel="noopener" aria-label="예류 지질공원 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Yehliu+Geopark%2C+New+Taipei+City" aria-label="예류 지질공원 구글 지도">구글 지도</a></li><li><strong>스펀 라오제</strong> · 핑시선 철길 양옆으로 상점이 늘어선 마을. 가족 소원을 적어 천등 날리기<br><a href="https://newtaipei.travel/en/attractions/detail/111989" target="_blank" rel="noopener" aria-label="스펀 라오제 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Shifen+Old+Street%2C+Pingxi" aria-label="스펀 라오제 구글 지도">구글 지도</a></li><li><strong>지우펀 라오제</strong> · 옛 광산 마을의 산비탈 상점가. 계단 골목의 홍등, 아메이 찻집 외관, 타로볼<br><a href="https://newtaipei.travel/en/attractions/detail/112939" target="_blank" rel="noopener" aria-label="지우펀 라오제 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Jiufen+Old+Street%2C+Ruifang" aria-label="지우펀 라오제 구글 지도">구글 지도</a></li></ul>
+<p><strong>고고투어 한국어 가이드 · 예스지 13:30 출발</strong> · 1인 표시가 11,000원, 4인 44,000원. 기준일 2026-12-02. 실제 예약·결제는 미확정. 스펀 폭포와 진과스는 기본 코스에서 제외합니다.</p>
+<p><a href="https://www.klook.com/ko/activity/165268-day-tour-from-taipei-yehliu-shifen-night-jiufen/">클룩 상품 165268 및 상품 사진</a> · <a href="#tour-meeting">집결 안내</a> · <a href="#tour-check">예약 준비</a></p>
+<table><thead><tr><th scope="col">시간</th><th scope="col">상세 일정</th><th scope="col">교통수단</th><th scope="col">정보 상태</th></tr></thead><tbody><tr><td>08:30~09:30</td><td>기상 및 대만식 아침식사</td><td>도보</td><td>추천 일정</td></tr><tr><td>09:30~11:30</td><td>시먼딩 자유관광·쇼핑·카페</td><td>도보</td><td>선택 일정</td></tr><tr><td>11:30~12:30</td><td>점심식사</td><td>도보</td><td>추천 일정</td></tr><tr><td>12:30~13:10</td><td>투어 집결 장소 이동</td><td>MRT·도보·택시</td><td>집결지 확인 후 조정</td></tr><tr><td>13:10~13:30</td><td>가이드 미팅 및 바우처 확인</td><td></td><td>권장 여유시간</td></tr><tr><td>13:30</td><td>예스지 일일투어 출발</td><td>투어버스</td><td>상품 안내</td></tr><tr><td>13:30~15:00</td><td>예류 이동</td><td>투어버스</td><td>상품 일정 기반</td></tr><tr><td>15:00~16:10</td><td>예류 지질공원 관광</td><td>도보</td><td>상품 안내</td></tr><tr><td>16:10~17:10</td><td>스펀 이동</td><td>투어버스</td><td>상품 일정 기반</td></tr><tr><td>17:10~18:10</td><td>스펀 라오제·천등 체험</td><td>도보</td><td>상품 안내</td></tr><tr><td>18:10~18:50</td><td>지우펀 이동</td><td>투어버스</td><td>상품 일정 기반</td></tr><tr><td>18:50 이후</td><td>지우펀 라오제·홍등 야경 관광</td><td>도보</td><td>상품 안내</td></tr><tr><td>20:00~21:30</td><td>타이베이 복귀</td><td>투어버스</td><td>잠정 예상</td></tr><tr><td>21:30 이후</td><td>숙소 복귀·휴식</td><td>MRT·도보</td><td>잠정 예상</td></tr></tbody></table>
+<p>투어 종료 시각은 미확정. 오전에는 시먼딩에서 조식과 산책을 하고, 점심은 투어 출발 전에 먹음. 집결지가 멀면 오전 관광을 줄이기.</p>
+<h3>관광지별 우선순위</h3>
+<ul><li>예류 70분: 여왕머리 → 버섯바위 → 해안 기암괴석. 줄이 길면 여왕머리 촬영보다 집결 시간을 우선. 바람과 젖은 바닥에 유의. <a href="https://www.ylgeopark.org.tw/?language=TW">공원 공식 안내</a></li>
+<li>스펀 60분: 가족 천등 한 개와 사진을 우선하고, 시간이 남으면 닭날개 볶음밥이나 소시지를 맛보기. 가이드와 철도 안전 안내를 따르기.</li>
+<li>지우펀 18:50 도착 계획: 홍등 골목, 아메이 찻집 외관, 가족사진 순으로 둘러보기. 타로볼·초자궈·찻집은 영업시간, 대기, 재집결 시각을 확인한 뒤 선택. 저녁은 간단히 먹거나 타이베이 귀환 후 먹음.</li></ul>
+<p><a href="https://www.google.com/maps/dir/Yehliu+Geopark/Shifen+Old+Street/Jiufen+Old+Street/">세 관광지 참고 지도</a> (집결·하차 지점은 미확정)</p>
+<h3 id="tour-meeting">집결 장소 및 별도 바우처</h3>
+<p>집결·하차 주소, MRT 출구, 미팅 시각, 지각 규정은 운영사 바우처로 확인. 장소 확인 후 시먼 생활권에서 도보·MRT·택시를 비교하고, 공식 미팅 시각을 우선.</p>
+<ol><li>클룩에서 12월 22일 예스지 13:30, 4명 선택 후 결제액·환불조건·최소 인원·포함사항 확인</li><li>사용자가 직접 예약한 뒤 카카오톡 ‘고고투어 대만’에 연락해 별도 바우처 발급</li><li>클룩 예약내역과 별도 바우처를 오프라인 저장. 별도 바우처가 없으면 탑승이 거절될 수 있음.</li></ol>
+<h3 id="tour-check">투어 예약 준비 체크</h3><ul><li><label><input type="checkbox" data-tour-check="0"> 클룩 예스지 상품 확인</label></li><li><label><input type="checkbox" data-tour-check="1"> 12월 22일 예약 가능 여부 확인</label></li><li><label><input type="checkbox" data-tour-check="2"> 13:30 출발 확인</label></li><li><label><input type="checkbox" data-tour-check="3"> 인원 4명 확인</label></li><li><label><input type="checkbox" data-tour-check="4"> 최종 결제금액 확인</label></li><li><label><input type="checkbox" data-tour-check="5"> 실제 예약 완료</label></li><li><label><input type="checkbox" data-tour-check="6"> 실제 결제 완료</label></li><li><label><input type="checkbox" data-tour-check="7"> 클룩 예약내역 저장</label></li><li><label><input type="checkbox" data-tour-check="8"> 카카오톡 고고투어 대만 연락</label></li><li><label><input type="checkbox" data-tour-check="9"> 별도 바우처 발급 완료</label></li><li><label><input type="checkbox" data-tour-check="10"> 집결 장소 확인</label></li><li><label><input type="checkbox" data-tour-check="11"> 가이드 미팅시간 확인</label></li><li><label><input type="checkbox" data-tour-check="12"> 실제 하차 장소 확인</label></li><li><label><input type="checkbox" data-tour-check="13"> 취소 및 환불 조건 확인</label></li><li><label><input type="checkbox" data-tour-check="14"> 예류 입장료 포함 여부</label></li><li><label><input type="checkbox" data-tour-check="15"> 천등 체험비 포함 여부</label></li><li><label><input type="checkbox" data-tour-check="16"> 식사 포함 여부</label></li><li><label><input type="checkbox" data-tour-check="17"> 지우펀 관광 종료시간</label></li><li><label><input type="checkbox" data-tour-check="18"> 지우펀 식당 영업시간</label></li><li><label><input type="checkbox" data-tour-check="19"> 우산 및 방풍 외투</label></li><li><label><input type="checkbox" data-tour-check="20"> 투어 중 가족 연락 방법</label></li></ul>
+<h3>3일차 예상비용 · 4인</h3>
+<p>찻집 제외 <strong>160,600~241,350원</strong> · 찻집 포함 <strong>214,600~331,350원</strong>. 투어료 44,000원, 집결·복귀 이동 4,000~15,000원과 별도 입장·천등·식사를 합산한 계획 범위. 포함 항목은 확정 후 차감.</p>
+<table><thead><tr><th scope="col">교통 방식</th><th scope="col">4인 계획 비용</th></tr></thead><tbody><tr><td>A. 대중교통</td><td>61,920~82,620원</td></tr><tr><td>B. 택시 1회</td><td>90,720~119,520원</td></tr><tr><td>C. 택시 2회</td><td>114,120~150,120원</td></tr><tr><td>D. 전 구간 택시</td><td>171,000~252,000원</td></tr><tr><td>E. 클룩 예스지</td><td>44,000원 + 집결·복귀 이동 4,000~15,000원</td></tr></tbody></table>
+<details><summary>기존 V2.6 스펀·지우펀 자유여행 대체 일정</summary><small>DAY 3 · 12.22 화</small><h2>스펀 &amp; 지우펀</h2><figure style="margin:12px 0"><img alt="지우펀 홍등 골목 (인터넷 연결 필요)" loading="lazy" src="https://www.asiaodysseytravel.com/images/china-tours/group-tours/jiufen-old-street-700-6.jpg"/><figcaption><a href="https://www.asiaodysseytravel.com/taiwan/weather-in-december.html">지우펀 홍등 골목 · 사진 출처 / 원문</a></figcaption></figure><p class="route">시먼 BL → 메인역 → TRA 루이팡 → 핑시선/택시 스펀 → 택시 지우펀 → 965 버스 시먼</p><table><tr><td>08:30~09:30</td><td>아침</td></tr><tr><td>09:30~10:00</td><td>메인역 이동 (MRT)</td></tr><tr><td>10:00~11:00</td><td>루이팡역 (TRA)</td></tr><tr><td>11:00~12:00</td><td>스펀 이동 (핑시선·택시)</td></tr><tr><td>12:00~14:00</td><td>천등 체험·점심</td></tr><tr><td>14:00~15:00</td><td>지우펀 이동 (일반 택시)</td></tr><tr><td>15:00~16:30</td><td>골목 관광</td></tr><tr><td>16:30~17:30</td><td>전통 찻집·휴식</td></tr><tr><td>17:30~18:00</td><td>홍등 야경·사진</td></tr><tr><td>18:00~19:40</td><td>시먼딩 복귀 (965 버스)</td></tr><tr><td>19:40~20:40</td><td>숙소 인근 저녁</td></tr><tr><td>20:40 이후</td><td>휴식</td></tr></table><h3>맛집과 먹거리</h3><p>스펀 현지 식당 / 지우펀 타로볼·땅콩 아이스크림 / 아메이 찻집(阿妹茶樓)</p><h3>지도 바로가기</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ruifang%20Railway%20Station%20Taiwan">Ruifang Railway Station ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Shifen%20Old%20Street%20Taiwan">Shifen Old Street ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Jiufen%20Old%20Street%20Taiwan">Jiufen Old Street ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=A%20Mei%20Tea%20House%20Taiwan">A Mei Tea House ↗</a></p><p><strong>여행 팁:</strong> 핑시선·965 실제 시간표 확인. 천등은 기상 및 안전에 따라 취소.</p></details>
+<details><summary>예류까지 포함하는 자유여행 대체 교통 계산</summary>
+<p>마스터 작업지시서의 4인 계획용 추정값. 택시 배차와 실제 요금, 열차 막차와 환승 시간은 출발 전에 확인.</p>
+<ol><li>숙소→예류: 타이베이 메인역에서 1815번 버스의 예류 정차편을 확인.</li>
+<li>예류→스펀: 지룽·루이팡 방면 버스와 핑시선 열차의 연결을 확인.</li>
+<li>스펀→지우펀: 핑시선으로 루이팡 복귀 후 지우펀 방면 버스 또는 택시를 이용.</li>
+<li>지우펀→숙소: 965번 시먼행 버스를 확인. 만석이면 루이팡에서 철도로 환승하는 방법을 비교.</li></ol>
+<p><a href="https://www.railway.gov.tw/tra-tip-web/tip/tip001/tip112/gobytime?lang=EN_US">대만철도 시간표</a> · <a href="https://ebus.gov.taipei/">버스 노선</a></p>
+<fieldset id="fallback-transit"><legend>구간별 교통 선택</legend>
+<label>숙소→예류 <select data-leg="0"><option value="0">대중교통</option><option value="1">택시</option></select></label><br><label>예류→스펀 <select data-leg="1"><option value="0">대중교통</option><option value="1">택시</option></select></label><br><label>스펀→지우펀 <select data-leg="2"><option value="0">대중교통</option><option value="1">택시</option></select></label><br><label>지우펀→숙소 <select data-leg="3"><option value="0">대중교통</option><option value="1">택시</option></select></label><br>
+<label>환율 (NT$1당 원) <input id="fallback-rate" type="number" min="1" value="45"></label>
+<p id="fallback-total"></p>
+</fieldset></details>
+</section>
+<section id="d3"><small>DAY 4 · 12.23 수</small><h2>타이베이 101 주변·신이 &amp; 귀국</h2><h3>방문지 한눈에 보기</h3><ul><li><strong>타이베이 101</strong> · 신이 지역의 초고층 랜드마크. 건물 외관, 저층 쇼핑몰과 식당<br><a href="https://www.taipei-101.com.tw/en/" target="_blank" rel="noopener" aria-label="타이베이 101 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Taipei+101%2C+Taipei" aria-label="타이베이 101 구글 지도">구글 지도</a></li><li><strong>신이 상권</strong> · 타이베이 101 주변의 백화점·쇼핑 거리. 점심과 쇼핑 후 메인역으로 이동<br><a href="https://www.travel.taipei/en/attraction/details/1695/" target="_blank" rel="noopener" aria-label="신이 상권 소개·사진 (새 탭)">소개·사진 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Xinyi+Shopping+District%2C+Taipei" aria-label="신이 상권 구글 지도">구글 지도</a></li></ul><figure style="margin:12px 0"><img alt="타이베이 101 (인터넷 연결 필요)" loading="lazy" src="https://www.travel.taipei/content/images/articles/491078/1024x768_articles-image-awcuqrqwx0eu_wbvmh78la.jpg"/><figcaption><a href="https://www.travel.taipei/ko/news/details/62098">타이베이 101 · 사진 출처 / 원문</a></figcaption></figure><p class="route">숙소 → 메인역 짐 보관 → R선 타이베이 101 → 신이 점심·쇼핑 → 메인역/A1 → 공항</p><table><tr><td>08:30~10:45</td><td>아침·짐 정리·숙소 휴식</td></tr><tr><td>10:45~11:00</td><td>체크아웃·열쇠 반납 (마감 11:00)</td></tr><tr><td>11:00~11:45</td><td>타이베이 메인역 이동·짐 보관 (택시 권장)</td></tr><tr><td>11:45~12:15</td><td>MRT 적선으로 타이베이 101·신이 이동</td></tr><tr><td>12:15~13:40</td><td>점심·타이베이 101 외관 또는 신이 쇼핑</td></tr><tr><td>13:40~14:25</td><td>메인역 복귀 (MRT)</td></tr><tr><td>14:25~15:00</td><td>짐 회수·공항철도 A1 이동</td></tr><tr><td>15:00~16:10</td><td>공항 이동</td></tr><tr><td>16:10~19:25</td><td>출국 수속·면세점·저녁</td></tr><tr><td>19:25</td><td>인천행 출발</td></tr><tr><td>22:55</td><td>인천 도착 (한국시간)</td></tr></table><h3>맛집과 먹거리</h3><p>딘타이펑(鼎泰豐) 샤오롱바오·새우볶음밥 / 우육면</p><h3>지도 바로가기</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Taipei%20Main%20Station%20Taiwan">Taipei Main Station ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Taipei%20101%20Taiwan">Taipei 101 ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Din%20Tai%20Fung%20Taipei%20101%20Taiwan">Din Tai Fung Taipei 101 ↗</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Taoyuan%20International%20Airport%20Taiwan">Taoyuan International Airport ↗</a></p><p><strong>여행 팁:</strong> 15:00 공항 이동 우선. 식당 대기가 길면 신이에서 다른 식당을 선택하거나 메인역에서 식사.</p><p><a href="#luggage-storage">짐 보관소 안내 · 위치와 이용 방법</a></p></section>
+<section id="luggage-storage"><h2>짐 보관소 안내</h2>
+<p>타이베이 본역 · 마지막 날 짐 맡기기와 공항으로 가기 전 회수</p>
+<h4>호스트 추천 · 대만철도 유인 보관소</h4>
+<ol><li>타이베이 본역 건물 1층에서 <strong>동3문(東3門 / Exit East 3)</strong>으로 나갑니다. MRT M3 출구와는 다른 곳.</li>
+<li>역 앞 광장을 지나 횡단보도를 건넌 뒤 호스트 사진의 화살표를 따라 큰 건물 옆 보도로 직진합니다.</li>
+<li>길이 굽는 곳에서 보도를 따라 이동하다가 사진에 표시된 지점에서 오른쪽으로 진입해 <strong>行李托運</strong> 간판과 파란색 보관소 표지가 붙은 입구를 찾기.</li></ol>
+<p>운영 안내 08:00~20:00 · 전화 +886 2 2314 1223. 호스트의 2024년 사진에는 가로·세로·높이 합이 100cm 미만이면 NT$40 (약 1,800원), 100~150cm이면 NT$60 (약 2,700원), 150cm 초과면 NT$80 (약 3,600원)으로 표시됨. 최신 요금과 접수 조건은 현장에서 확인.</p>
+<p><a href="https://drive.google.com/drive/folders/1MIbjiy8R-HDfzKHDjk7X0Ih30WBaK35G">호스트 제공 짐 보관소 사진 6장 · 입구, 요금, 도보 동선</a> ·
+<a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%87%BA%E5%8C%97%E8%BB%8A%E7%AB%99%E8%A1%8C%E6%9D%8E%E6%88%BF">구글 지도에서 보관소 검색</a></p>
+<h4>대안 · 역 안 무인 보관함</h4>
+<ul><li>MRT 메인역(BL12/R10) M3에서 대만철도로 연결되는 통로(경사로 부근)와 고속철도 매표기 부근에 보관함이 있음</li><li>캐리어 크기와 빈 칸을 확인하고, 맡긴 층·구역·칸 번호 및 회수 코드를 저장</li><li>공항철도 A1으로 가기 전에 같은 장소에서 찾아야 합니다</li></ul>
+<p><a href="https://web.metro.taipei/pages/en/station/051">MRT 역 공식 보관함 위치·빈 칸</a> ·
+<a href="https://tip.railway.gov.tw/tra-tip-web/tip/tip00H/tipH41/viewStaInfo/1000">대만철도 타이베이역 공식 안내</a></p>
+</section>
+
+
+<section id="food-catalog"><h2>대만 음식과 식당 후보</h2><p>기존 음식 도감과 숙소 호스트 추천 목록. 실제 점포·지점, 가격, 여행일 영업시간, 알레르기 정보는 방문 전에 확인.</p><label>음식 또는 식당 검색 <input id="catalog-search" type="search"></label><h3>숙소 호스트 추천 · 시먼딩 식사와 간식</h3><p>아침 식사, 대만식 식당, 훠궈, 카페·음료와 간식까지 정리함. <a href="https://www.airbnb.com/s/guidebooks?refinement_paths%5B%5D=/guidebooks/5212418">Airbnb 가이드북 원문</a></p><details data-host-food data-catalog-item><summary>천천리 (天天利美食坊)<br><small>식당·가게 · 대만식 소식당 · 루러우판</small></summary><p>대만식 소식당 · 루러우판</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%B2%9C%EC%B2%9C%EB%A6%AC%20%28%E5%A4%A9%E5%A4%A9%E5%88%A9%E7%BE%8E%E9%A3%9F%E5%9D%8A%29%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>西門小辣椒魷魚羹<br><small>식당·가게 · 대만식 오징어 걸쭉한 국물 요리</small></summary><p>대만식 오징어 걸쭉한 국물 요리</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%A5%BF%E9%96%80%E5%B0%8F%E8%BE%A3%E6%A4%92%E9%AD%B7%E9%AD%9A%E7%BE%B9%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>金滿園<br><small>식당·가게 · 대만식 소식당</small></summary><p>대만식 소식당</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%87%91%E6%BB%BF%E5%9C%92%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>시먼 마라훠궈 (馬辣)<br><small>식당·가게 · 훠궈 무한리필</small></summary><p>훠궈 무한리필</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%8B%9C%EB%A8%BC%20%EB%A7%88%EB%9D%BC%ED%9B%A0%EA%B6%88%20%28%E9%A6%AC%E8%BE%A3%29%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>God Guo Hot Pot Taipei Ximen Branch<br><small>식당·가게 · 시먼 지점 훠궈 무한리필</small></summary><p>시먼 지점 훠궈 무한리필</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=God%20Guo%20Hot%20Pot%20Taipei%20Ximen%20Branch%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>시먼진펑<br><small>식당·가게 · 대만식 소식당</small></summary><p>대만식 소식당</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%8B%9C%EB%A8%BC%EC%A7%84%ED%8E%91%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>雅香石頭火鍋(西門總店)<br><small>식당·가게 · 시먼 본점 돌솥 훠궈</small></summary><p>시먼 본점 돌솥 훠궈</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9B%85%E9%A6%99%E7%9F%B3%E9%A0%AD%E7%81%AB%E9%8D%8B%28%E8%A5%BF%E9%96%80%E7%B8%BD%E5%BA%97%29%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>건굉우육면 (建宏牛肉麵)<br><small>식당·가게 · 대만식 우육면</small></summary><p>대만식 우육면</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B1%B4%EA%B5%89%EC%9A%B0%EC%9C%A1%EB%A9%B4%20%28%E5%BB%BA%E5%AE%8F%E7%89%9B%E8%82%89%E9%BA%B5%29%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>아종면선 (阿宗麵線)<br><small>식당·가게 · 대만식 면선</small></summary><p>대만식 면선</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EC%A2%85%EB%A9%B4%EC%84%A0%20%28%E9%98%BF%E5%AE%97%E9%BA%B5%E7%B7%9A%29%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>天仁茗茶 西門店<br><small>식당·가게 · 시먼 지점 차 전문점</small></summary><p>시먼 지점 차 전문점 · 호스트는 로젤 아이스티, 913 차왕, 버블티를 추천</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E4%BB%81%E8%8C%97%E8%8C%B6%20%E8%A5%BF%E9%96%80%E5%BA%97%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>Xi Ke Lai Breakfast Restaurant<br><small>식당·가게 · 아침식사</small></summary><p>아침식사</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=Xi%20Ke%20Lai%20Breakfast%20Restaurant%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>마이어메이<br><small>식당·가게 · 아침식사</small></summary><p>아침식사</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%A7%88%EC%9D%B4%EC%96%B4%EB%A9%94%EC%9D%B4%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>尚雯早午餐<br><small>식당·가게 · 아침·브런치</small></summary><p>아침·브런치</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%9A%E9%9B%AF%E6%97%A9%E5%8D%88%E9%A4%90%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>Chance Cafe &amp; Bar - Chengdu Branch<br><small>식당·가게 · 청두루 카페·바</small></summary><p>청두루 카페·바</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=Chance%20Cafe%20%26%20Bar%20-%20Chengdu%20Branch%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>金柳商店(水果店)<br><small>식당·가게 · 과일 가게</small></summary><p>과일 가게</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%87%91%E6%9F%B3%E5%95%86%E5%BA%97%28%E6%B0%B4%E6%9E%9C%E5%BA%97%29%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>Mong Kok Stone Hot Pot<br><small>식당·가게 · 돌솥 훠궈</small></summary><p>돌솥 훠궈</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=Mong%20Kok%20Stone%20Hot%20Pot%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>우스란 (50嵐)<br><small>식당·가게 · 버블티</small></summary><p>버블티 · 호스트는 반당·얼음 적게를 추천</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9A%B0%EC%8A%A4%EB%9E%80%20%2850%E5%B5%90%29%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>Shi Yun Crispy Salted Fried Chicken (Ximen)<br><small>식당·가게 · 시먼 지점 대만식 닭튀김과 튀김류</small></summary><p>시먼 지점 대만식 닭튀김과 튀김류</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=Shi%20Yun%20Crispy%20Salted%20Fried%20Chicken%20%28Ximen%29%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>Lao Tian Lu (Braised Taiwan Food)<br><small>식당·가게 · 대만식 루웨이(간장 조림 간식)</small></summary><p>대만식 루웨이(간장 조림 간식)</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=Lao%20Tian%20Lu%20%28Braised%20Taiwan%20Food%29%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>施福建好吃雞肉<br><small>식당·가게 · 닭고기와 닭기름밥</small></summary><p>닭고기와 닭기름밥 · 방문 전 영업 여부 확인</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%BD%E7%A6%8F%E5%BB%BA%E5%A5%BD%E5%90%83%E9%9B%9E%E8%82%89%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>대오청 루로밥 (大稻埕滷肉飯)<br><small>식당·가게 · 대만식 돼지고기 덮밥</small></summary><p>대만식 돼지고기 덮밥</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8C%80%EC%98%A4%EC%B2%AD%20%EB%A3%A8%EB%A1%9C%EB%B0%A5%20%28%E5%A4%A7%E7%A8%BB%E5%9F%95%E6%BB%B7%E8%82%89%E9%A3%AF%29%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>Le Promenoir Coffee<br><small>식당·가게 · 시먼역 4번 출구 쪽 카페</small></summary><p>시먼역 4번 출구 쪽 카페 · 호스트 추천 냄비 밀크티</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=Le%20Promenoir%20Coffee%20Taipei">구글 지도에서 검색</a></details><details data-host-food data-catalog-item><summary>Entry Time<br><small>식당·가게 · 시먼역 6번 출구 쪽 카페 · 식사와 토스트 메뉴</small></summary><p>시먼역 6번 출구 쪽 카페 · 식사와 토스트 메뉴</p> <a href="https://www.google.com/maps/search/?api=1&amp;query=Entry%20Time%20Taipei">구글 지도에서 검색</a></details><h3>음식 도감</h3><details id="food-001" data-catalog-item><summary>루러우판 / 滷肉飯<br><small>음식 · 간장에 조린 돼지고기 덮밥</small></summary><ul><li>돼지고기를 간장과 향신료로 조려 밥 위에 올리는 대만 대표 덮밥</li><li>짭짤하고 달콤한 맛</li><li>반숙계란 또는 두부와 함께 주문 가능</li><li>향신료 사용 여부 확인</li><li>기존 예상가격: NT$35~80 (약 1,575~3,600원)</li><li>추천 식당: 천천리, 일갑자, 금봉 루러우판</li><li>추천 날짜: DAY 1 또는 DAY 4</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%A3%A8%EB%9F%AC%EC%9A%B0%ED%8C%90%20/%20%E6%BB%B7%E8%82%89%E9%A3%AF%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-002" data-catalog-item><summary>우육면 / 牛肉麵<br><small>음식 · 소고기 육수 국수</small></summary><ul><li>소고기 육수와 면을 이용한 대표 면 요리</li><li>홍샤오 우육면과 맑은 육수 우육면 비교</li><li>매운맛 선택 여부 확인</li><li>기존 예상가격: NT$150~300 (약 6,750~13,500원)</li><li>추천 식당: 노산동 우육면</li><li>추천 날짜: DAY 1 저녁</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9A%B0%EC%9C%A1%EB%A9%B4%20/%20%E7%89%9B%E8%82%89%E9%BA%B5%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-003" data-catalog-item><summary>샤오롱바오 / 小籠包<br><small>음식 · 육즙이 든 찐만두</small></summary><ul><li>얇은 만두피 안에 고기와 육즙이 들어 있는 찐만두</li><li>뜨거운 육즙 주의</li><li>생강과 식초를 곁들이는 방법</li><li>기존 예상가격: NT$150~300 (약 6,750~13,500원)</li><li>추천 식당: 딘타이펑</li><li>추천 날짜: DAY 4 점심</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%83%A4%EC%98%A4%EB%A1%B1%EB%B0%94%EC%98%A4%20/%20%E5%B0%8F%E7%B1%A0%E5%8C%85%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-004" data-catalog-item><summary>삼배계 / 三杯雞<br><small>음식 · 간장·참기름·술로 조린 닭고기</small></summary><ul><li>간장, 참기름, 술 등을 이용한 닭고기 요리</li><li>바질 계열 향이 특징</li><li>가족이 여러 메뉴와 나누어 먹기 좋음</li><li>기존 예상가격: NT$250~450 (약 11,250~20,250원)</li><li>추천 날짜: DAY 3 저녁</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%82%BC%EB%B0%B0%EA%B3%84%20/%20%E4%B8%89%E6%9D%AF%E9%9B%9E%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-005" data-catalog-item><summary>면선 / 麵線<br><small>음식 · 걸쭉한 육수에 담긴 가는 국수</small></summary><ul><li>가는 면을 걸쭉한 육수에 넣은 대만식 국수</li><li>곱창 또는 굴을 넣는 방식</li><li>고수 및 마늘 선택 여부 확인</li><li>기존 예상가격: NT$60~100 (약 2,700~4,500원)</li><li>추천 식당: 아종면선</li><li>추천 날짜: DAY 1 간식</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%A9%B4%EC%84%A0%20/%20%E9%BA%B5%E7%B7%9A%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-006" data-catalog-item><summary>과바오 / 刈包<br><small>음식 · 조린 돼지고기를 넣은 찐빵</small></summary><ul><li>찐빵 사이에 조린 돼지고기, 땅콩가루 등을 넣은 음식</li><li>대만식 샌드위치 형태</li><li>땅콩 알레르기 및 고수 주의</li><li>기존 예상가격: NT$60~100 (약 2,700~4,500원)</li><li>추천 식당: 일갑자</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B3%BC%EB%B0%94%EC%98%A4%20/%20%E5%88%88%E5%8C%85%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-007" data-catalog-item><summary>딴삥 / 蛋餅<br><small>음식 · 달걀을 넣은 전병</small></summary><ul><li>계란과 얇은 전병을 이용한 대만식 아침식사</li><li>치즈, 햄 등 추가 토핑 가능</li><li>청소년에게도 비교적 친숙한 음식</li><li>기존 예상가격: NT$35~80 (약 1,575~3,600원)</li><li>추천 날짜: DAY 2 또는 DAY 4 아침</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%94%B4%EC%82%A5%20/%20%E8%9B%8B%E9%A4%85%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-008" data-catalog-item><summary>샤오빙·요우티아오·두유<br><small>음식 · 화덕빵·튀김빵·두유로 먹는 아침</small></summary><ul><li>화덕빵, 튀긴 밀가루 반죽, 두유로 구성되는 전통 아침식사</li><li>단맛 및 짠맛 두유 구분</li><li>기존 예상가격: NT$60~120 (약 2,700~5,400원)</li><li>추천 식당: 푸항또우장 또는 숙소 인근 아침식사 전문점</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%83%A4%EC%98%A4%EB%B9%99%C2%B7%EC%9A%94%EC%9A%B0%ED%8B%B0%EC%95%84%EC%98%A4%C2%B7%EB%91%90%EC%9C%A0%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-009" data-catalog-item><summary>족발 덮밥 / 豬腳飯<br><small>음식 · 조린 족발과 밥</small></summary><ul><li>부드럽게 조린 돼지족발과 밥</li><li>콜라겐과 지방이 많은 식감</li><li>기존 예상가격: NT$100~180 (약 4,500~8,100원)</li><li>가족 단위 주문 가능 식당 조사</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%A1%B1%EB%B0%9C%20%EB%8D%AE%EB%B0%A5%20/%20%E8%B1%AC%E8%85%B3%E9%A3%AF%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-011" data-catalog-item><summary>마유계 / 麻油雞<br><small>음식 · 참기름과 생강을 넣은 닭 요리</small></summary><ul><li>참기름과 생강을 이용한 닭고기 요리</li><li>겨울철 따뜻한 식사 후보</li><li>조리 과정의 술 사용 여부 확인</li><li>청소년 주문 시 주의사항 안내</li><li>기존 예상가격: NT$150~300 (약 6,750~13,500원)</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%A7%88%EC%9C%A0%EA%B3%84%20/%20%E9%BA%BB%E6%B2%B9%E9%9B%9E%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-012" data-catalog-item><summary>대만식 비빔국수<br><small>음식 · 참깨나 고기 소스를 비빈 국수</small></summary><ul><li>참깨 또는 고기 소스를 곁들인 국수</li><li>마장면 등 실제 메뉴 종류 구분</li><li>기존 예상가격: NT$50~120 (약 2,250~5,400원)</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8C%80%EB%A7%8C%EC%8B%9D%20%EB%B9%84%EB%B9%94%EA%B5%AD%EC%88%98%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-013" data-catalog-item><summary>대왕 닭튀김 / 雞排<br><small>음식 · 넓게 편 닭고기 튀김</small></summary><ul><li>넓게 편 닭고기를 튀긴 음식</li><li>가족이 나누어 먹기 좋은 간식</li><li>기존 예상가격: NT$90~130 (약 4,050~5,850원)</li><li>추천: 스린 야시장</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8C%80%EC%99%95%20%EB%8B%AD%ED%8A%80%EA%B9%80%20/%20%E9%9B%9E%E6%8E%92%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-014" data-catalog-item><summary>큐브 스테이크<br><small>음식 · 한입 크기로 구운 소고기</small></summary><ul><li>소고기를 작은 크기로 잘라 즉석에서 구운 음식</li><li>소금, 후추 및 다양한 양념</li><li>기존 예상가격: NT$100~200 (약 4,500~9,000원)</li><li>추천: 스린 야시장</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%81%90%EB%B8%8C%20%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-015" data-catalog-item><summary>굴전 / 蚵仔煎<br><small>음식 · 굴과 달걀을 넣은 쫄깃한 전</small></summary><ul><li>굴, 계란, 전분을 이용한 대만식 오믈렛</li><li>한국식 굴전과 다른 쫄깃한 식감</li><li>해산물 알레르기 주의</li><li>기존 예상가격: NT$70~120 (약 3,150~5,400원)</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B5%B4%EC%A0%84%20/%20%E8%9A%B5%E4%BB%94%E7%85%8E%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-016" data-catalog-item><summary>후추빵 / 胡椒餅<br><small>음식 · 후추 향 돼지고기를 넣은 화덕빵</small></summary><ul><li>후추와 돼지고기 소를 넣어 화덕에 구운 빵</li><li>매운 후추 향이 특징</li><li>기존 예상가격: NT$60~90 (약 2,700~4,050원)</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%9B%84%EC%B6%94%EB%B9%B5%20/%20%E8%83%A1%E6%A4%92%E9%A4%85%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-017" data-catalog-item><summary>취두부 / 臭豆腐<br><small>음식 · 향이 강한 발효 두부</small></summary><ul><li>발효 두부를 튀기거나 조리한 음식</li><li>특유의 강한 냄새</li><li>가족 취향에 따라 선택 체험</li><li>기존 예상가격: NT$60~100 (약 2,700~4,500원)</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%B7%A8%EB%91%90%EB%B6%80%20/%20%E8%87%AD%E8%B1%86%E8%85%90%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-018" data-catalog-item><summary>고구마볼 / 地瓜球<br><small>음식 · 바삭하고 쫄깃한 고구마 튀김</small></summary><ul><li>고구마 반죽을 튀긴 바삭하고 쫄깃한 간식</li><li>청소년 추천</li><li>기존 예상가격: NT$40~80 (약 1,800~3,600원)</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B3%A0%EA%B5%AC%EB%A7%88%EB%B3%BC%20/%20%E5%9C%B0%E7%93%9C%E7%90%83%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-019" data-catalog-item><summary>새송이버섯 구이<br><small>음식 · 양념을 곁들인 버섯 구이</small></summary><ul><li>새송이버섯을 구워 양념을 곁들이는 음식</li><li>기존 예상가격: NT$60~100 (약 2,700~4,500원)</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%83%88%EC%86%A1%EC%9D%B4%EB%B2%84%EC%84%AF%20%EA%B5%AC%EC%9D%B4%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-020" data-catalog-item><summary>대장포소장 / 大腸包小腸<br><small>음식 · 찹쌀 소시지에 넣은 고기 소시지</small></summary><ul><li>찹쌀 소시지 사이에 고기 소시지를 넣은 대만식 길거리 음식</li><li>기존 예상가격: NT$70~110 (약 3,150~4,950원)</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8C%80%EC%9E%A5%ED%8F%AC%EC%86%8C%EC%9E%A5%20/%20%E5%A4%A7%E8%85%B8%E5%8C%85%E5%B0%8F%E8%85%B8%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-021" data-catalog-item><summary>오징어 구이<br><small>음식 · 즉석에서 굽는 양념 오징어</small></summary><ul><li>즉석에서 구운 오징어와 양념</li><li>해산물 알레르기 주의</li><li>기존 예상가격: NT$100~180 (약 4,500~8,100원)</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A4%EC%A7%95%EC%96%B4%20%EA%B5%AC%EC%9D%B4%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-022" data-catalog-item><summary>총좌빙 / 蔥抓餅<br><small>음식 · 겹겹이 바삭한 파 전병</small></summary><ul><li>바삭한 파전병</li><li>계란, 치즈 등 추가 가능</li><li>기존 예상가격: NT$40~90 (약 1,800~4,050원)</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%B4%9D%EC%A2%8C%EB%B9%99%20/%20%E8%94%A5%E6%8A%93%E9%A4%85%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-023" data-catalog-item><summary>흑당 버블티<br><small>음식 · 흑당 시럽과 타피오카 펄 음료</small></summary><ul><li>흑당 시럽과 타피오카 펄을 사용한 음료</li><li>당도 및 얼음 선택 가능 여부 확인</li><li>기존 예상가격: NT$60~120 (약 2,700~5,400원)</li><li>추천 식당: 행복당</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%9D%91%EB%8B%B9%20%EB%B2%84%EB%B8%94%ED%8B%B0%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-024" data-catalog-item><summary>망고빙수<br><small>음식 · 망고를 얹은 빙수</small></summary><ul><li>망고와 얼음을 이용한 대표 디저트</li><li>12월 생망고 사용 및 판매 여부 확인</li><li>기존 예상가격: NT$180~300 (약 8,100~13,500원)</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%A7%9D%EA%B3%A0%EB%B9%99%EC%88%98%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-025" data-catalog-item><summary>땅콩 아이스크림<br><small>음식 · 땅콩과 아이스크림을 감싼 전병</small></summary><ul><li>땅콩가루와 아이스크림을 얇은 전병에 싸는 간식</li><li>고수 포함 가능</li><li>땅콩 알레르기 주의</li><li>기존 예상가격: NT$50~80 (약 2,250~3,600원)</li><li>추천: 지우펀</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%95%85%EC%BD%A9%20%EC%95%84%EC%9D%B4%EC%8A%A4%ED%81%AC%EB%A6%BC%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-026" data-catalog-item><summary>타로볼 / 芋圓<br><small>음식 · 토란 반죽으로 만든 쫄깃한 디저트</small></summary><ul><li>토란 및 고구마 반죽을 이용한 쫄깃한 디저트</li><li>따뜻한 상품과 차가운 상품 구분</li><li>기존 예상가격: NT$50~100 (약 2,250~4,500원)</li><li>추천 식당: 아감이, 라이아포</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%83%80%EB%A1%9C%EB%B3%BC%20/%20%E8%8A%8B%E5%9C%93%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-027" data-catalog-item><summary>대왕 카스테라<br><small>음식 · 폭신하고 큼직한 카스테라</small></summary><ul><li>부드럽고 폭신한 대형 카스테라</li><li>가족이 나누어 먹기 적합</li><li>기존 예상가격: NT$100~200 (약 4,500~9,000원)</li><li>추천: 단수이</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8C%80%EC%99%95%20%EC%B9%B4%EC%8A%A4%ED%85%8C%EB%9D%BC%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-028" data-catalog-item><summary>펑리수 / 鳳梨酥<br><small>음식 · 파인애플 소를 넣은 선물용 과자</small></summary><ul><li>파인애플 소를 넣은 대만 대표 선물용 과자</li><li>실제 파인애플 함량 및 맛의 차이</li><li>유명 판매처와 가격 조사</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%8E%91%EB%A6%AC%EC%88%98%20/%20%E9%B3%B3%E6%A2%A8%E9%85%A5%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-029" data-catalog-item><summary>누가크래커<br><small>음식 · 누가를 사이에 끼운 크래커</small></summary><ul><li>크래커 사이에 누가를 넣은 간식</li><li>견과류 및 유제품 알레르기 확인</li><li>선물용 판매처 및 가격 조사</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%88%84%EA%B0%80%ED%81%AC%EB%9E%98%EC%BB%A4%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-030" data-catalog-item><summary>더우화 / 豆花<br><small>음식 · 시럽과 토핑을 올린 두부 디저트</small></summary><ul><li>부드러운 두부에 시럽과 토핑을 곁들이는 디저트</li><li>땅콩 및 콩 알레르기 주의</li><li>기존 예상가격: NT$50~90 (약 2,250~4,050원)</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8D%94%EC%9A%B0%ED%99%94%20/%20%E8%B1%86%E8%8A%B1%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-031" data-catalog-item><summary>단수이 아게이<br><small>음식 · 튀긴 두부 속에 당면을 채운 간식</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8B%A8%EC%88%98%EC%9D%B4%20%EC%95%84%EA%B2%8C%EC%9D%B4%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-032" data-catalog-item><summary>단수이 어묵탕<br><small>음식 · 어묵을 넣은 단수이 국물 요리</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8B%A8%EC%88%98%EC%9D%B4%20%EC%96%B4%EB%AC%B5%ED%83%95%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-033" data-catalog-item><summary>스펀 닭날개 볶음밥<br><small>음식 · 볶음밥을 채워 구운 닭날개</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%8A%A4%ED%8E%80%20%EB%8B%AD%EB%82%A0%EA%B0%9C%20%EB%B3%B6%EC%9D%8C%EB%B0%A5%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-034" data-catalog-item><summary>지우펀 초자궈<br><small>음식 · 쑥 등을 넣은 찹쌀떡</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%A7%80%EC%9A%B0%ED%8E%80%20%EC%B4%88%EC%9E%90%EA%B6%88%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-035" data-catalog-item><summary>예류 해산물<br><small>음식 · 예류에서 맛보는 해산물 요리</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%88%EB%A5%98%20%ED%95%B4%EC%82%B0%EB%AC%BC%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="food-036" data-catalog-item><summary>지우펀 전통차<br><small>음식 · 지우펀 찻집에서 즐기는 대만차</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%A7%80%EC%9A%B0%ED%8E%80%20%EC%A0%84%ED%86%B5%EC%B0%A8%20Taiwan">지도에서 현지 후보 검색</a></p></details><h3>기존 식당 후보</h3><details id="rest-002" data-catalog-item><summary>아종면선 / 阿宗麵線<br><small>식당·가게 · 곱창을 넣은 걸쭉한 면선</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EC%A2%85%EB%A9%B4%EC%84%A0%20/%20%E9%98%BF%E5%AE%97%E9%BA%B5%E7%B7%9A%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-003" data-catalog-item><summary>천천리 / 天天利美食坊<br><small>식당·가게 · 루러우판과 반숙 달걀</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%B2%9C%EC%B2%9C%EB%A6%AC%20/%20%E5%A4%A9%E5%A4%A9%E5%88%A9%E7%BE%8E%E9%A3%9F%E5%9D%8A%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-004" data-catalog-item><summary>노산동 우육면 / 老山東牛肉家常麵店<br><small>식당·가게 · 우육면과 물만두</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%85%B8%EC%82%B0%EB%8F%99%20%EC%9A%B0%EC%9C%A1%EB%A9%B4%20/%20%E8%80%81%E5%B1%B1%E6%9D%B1%E7%89%9B%E8%82%89%E5%AE%B6%E5%B8%B8%E9%BA%B5%E5%BA%97%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-005" data-catalog-item><summary>일갑자 / 一甲子餐飲<br><small>식당·가게 · 돼지고기 덮밥과 과바오</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9D%BC%EA%B0%91%EC%9E%90%20/%20%E4%B8%80%E7%94%B2%E5%AD%90%E9%A4%90%E9%A3%B2%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-006" data-catalog-item><summary>행복당 / 幸福堂<br><small>식당·가게 · 흑당 버블티</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%96%89%EB%B3%B5%EB%8B%B9%20/%20%E5%B9%B8%E7%A6%8F%E5%A0%82%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-007" data-catalog-item><summary>숙소 주변 대만식 조식 전문점<br><small>식당·가게 · 시먼역 근처 대만식 아침 후보</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%88%99%EC%86%8C%20%EC%A3%BC%EB%B3%80%20%EB%8C%80%EB%A7%8C%EC%8B%9D%20%EC%A1%B0%EC%8B%9D%20%EC%A0%84%EB%AC%B8%EC%A0%90%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-008" data-catalog-item><summary>대만식 가정요리 전문점<br><small>식당·가게 · 대만식 집밥을 먹을 수 있는 후보</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8C%80%EB%A7%8C%EC%8B%9D%20%EA%B0%80%EC%A0%95%EC%9A%94%EB%A6%AC%20%EC%A0%84%EB%AC%B8%EC%A0%90%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-009" data-catalog-item><summary>문화아게이 / 文化阿給<br><small>식당·가게 · 단수이 아게이와 어묵탕</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%AC%B8%ED%99%94%EC%95%84%EA%B2%8C%EC%9D%B4%20/%20%E6%96%87%E5%8C%96%E9%98%BF%E7%B5%A6%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-010" data-catalog-item><summary>덩펑 어묵 / 登峰魚丸<br><small>식당·가게 · 단수이 어묵 전문점</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8D%A9%ED%8E%91%20%EC%96%B4%EB%AC%B5%20/%20%E7%99%BB%E5%B3%B0%E9%AD%9A%E4%B8%B8%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-011" data-catalog-item><summary>단수이 대왕 카스테라 전문점<br><small>식당·가게 · 단수이의 대형 카스테라 가게 후보</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8B%A8%EC%88%98%EC%9D%B4%20%EB%8C%80%EC%99%95%20%EC%B9%B4%EC%8A%A4%ED%85%8C%EB%9D%BC%20%EC%A0%84%EB%AC%B8%EC%A0%90%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-012" data-catalog-item><summary>단수이 강변 카페<br><small>식당·가게 · 단수이강을 보며 쉬는 카페 후보</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8B%A8%EC%88%98%EC%9D%B4%20%EA%B0%95%EB%B3%80%20%EC%B9%B4%ED%8E%98%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-013" data-catalog-item><summary>하오다다 지파이 / 豪大大雞排<br><small>식당·가게 · 스린 야시장 대왕 닭튀김</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%95%98%EC%98%A4%EB%8B%A4%EB%8B%A4%20%EC%A7%80%ED%8C%8C%EC%9D%B4%20/%20%E8%B1%AA%E5%A4%A7%E5%A4%A7%E9%9B%9E%E6%8E%92%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-014" data-catalog-item><summary>큐브 스테이크 유명 노점<br><small>식당·가게 · 한입 크기 소고기를 굽는 노점 후보</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%81%90%EB%B8%8C%20%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%20%EC%9C%A0%EB%AA%85%20%EB%85%B8%EC%A0%90%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-015" data-catalog-item><summary>굴전 전문점<br><small>식당·가게 · 달걀과 굴을 넣은 대만식 전 가게 후보</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B5%B4%EC%A0%84%20%EC%A0%84%EB%AC%B8%EC%A0%90%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-016" data-catalog-item><summary>후추빵 전문점<br><small>식당·가게 · 돼지고기를 넣은 화덕빵 가게 후보</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%9B%84%EC%B6%94%EB%B9%B5%20%EC%A0%84%EB%AC%B8%EC%A0%90%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-017" data-catalog-item><summary>고구마볼 전문점<br><small>식당·가게 · 바삭한 고구마 튀김 노점 후보</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B3%A0%EA%B5%AC%EB%A7%88%EB%B3%BC%20%EC%A0%84%EB%AC%B8%EC%A0%90%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-018" data-catalog-item><summary>예류 해산물 전문점<br><small>식당·가게 · 예류 지질공원 주변 해산물 식당 후보</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%88%EB%A5%98%20%ED%95%B4%EC%82%B0%EB%AC%BC%20%EC%A0%84%EB%AC%B8%EC%A0%90%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-019" data-catalog-item><summary>닭날개 볶음밥 전문점<br><small>식당·가게 · 스펀에서 볶음밥을 채운 닭날개 가게 후보</small></summary><ul><li>대표 메뉴 사진</li></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8B%AD%EB%82%A0%EA%B0%9C%20%EB%B3%B6%EC%9D%8C%EB%B0%A5%20%EC%A0%84%EB%AC%B8%EC%A0%90%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-020" data-catalog-item><summary>스펀 현지 식당<br><small>식당·가게 · 스펀에서 점심이나 간식 후보</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%8A%A4%ED%8E%80%20%ED%98%84%EC%A7%80%20%EC%8B%9D%EB%8B%B9%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-021" data-catalog-item><summary>아감이 타로볼 / 阿柑姨芋圓<br><small>식당·가게 · 지우펀의 타로볼과 고구마볼</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EA%B0%90%EC%9D%B4%20%ED%83%80%EB%A1%9C%EB%B3%BC%20/%20%E9%98%BF%E6%9F%91%E5%A7%A8%E8%8A%8B%E5%9C%93%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-022" data-catalog-item><summary>라이아포 타로볼 / 賴阿婆芋圓<br><small>식당·가게 · 지우펀의 쫄깃한 타로볼</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%9D%BC%EC%9D%B4%EC%95%84%ED%8F%AC%20%ED%83%80%EB%A1%9C%EB%B3%BC%20/%20%E8%B3%B4%E9%98%BF%E5%A9%86%E8%8A%8B%E5%9C%93%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-023" data-catalog-item><summary>아메이 찻집 / 阿妹茶樓<br><small>식당·가게 · 대만차와 차 세트를 즐기는 찻집</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EB%A9%94%EC%9D%B4%20%EC%B0%BB%EC%A7%91%20/%20%E9%98%BF%E5%A6%B9%E8%8C%B6%E6%A8%93%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-024" data-catalog-item><summary>아란 초자궈 / 阿蘭草仔粿<br><small>식당·가게 · 지우펀 전통 쑥 찹쌀떡</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EB%9E%80%20%EC%B4%88%EC%9E%90%EA%B6%88%20/%20%E9%98%BF%E8%98%AD%E8%8D%89%E4%BB%94%E7%B2%BF%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-025" data-catalog-item><summary>땅콩 아이스크림 전문점<br><small>식당·가게 · 땅콩 아이스크림 전병 가게 후보</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%95%85%EC%BD%A9%20%EC%95%84%EC%9D%B4%EC%8A%A4%ED%81%AC%EB%A6%BC%20%EC%A0%84%EB%AC%B8%EC%A0%90%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-026" data-catalog-item><summary>아메이 찻집 대체 후보<br><small>식당·가게 · 지우펀에서 대만차를 마실 다른 후보</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%95%84%EB%A9%94%EC%9D%B4%20%EC%B0%BB%EC%A7%91%20%EB%8C%80%EC%B2%B4%20%ED%9B%84%EB%B3%B4%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-027" data-catalog-item><summary>푸항또우장 / 阜杭豆漿<br><small>식당·가게 · 두유와 화덕빵을 파는 아침 식당</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%ED%91%B8%ED%95%AD%EB%98%90%EC%9A%B0%EC%9E%A5%20/%20%E9%98%9C%E6%9D%AD%E8%B1%86%E6%BC%BF%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-028" data-catalog-item><summary>금봉 루러우판 / 金峰滷肉飯<br><small>식당·가게 · 루러우판과 대만식 반찬</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B8%88%EB%B4%89%20%EB%A3%A8%EB%9F%AC%EC%9A%B0%ED%8C%90%20/%20%E9%87%91%E5%B3%B0%E6%BB%B7%E8%82%89%E9%A3%AF%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-029" data-catalog-item><summary>딘타이펑 타이베이 101점 / 鼎泰豐<br><small>식당·가게 · 샤오롱바오와 새우볶음밥</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%94%98%ED%83%80%EC%9D%B4%ED%8E%91%20%ED%83%80%EC%9D%B4%EB%B2%A0%EC%9D%B4%20101%EC%A0%90%20/%20%E9%BC%8E%E6%B3%B0%E8%B1%90%20Taiwan">지도에서 현지 후보 검색</a></p></details><details id="rest-030" data-catalog-item><summary>신이 지역 대체 식당<br><small>식당·가게 · 타이베이 101 주변 점심 대안</small></summary><ul></ul><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%8B%A0%EC%9D%B4%20%EC%A7%80%EC%97%AD%20%EB%8C%80%EC%B2%B4%20%EC%8B%9D%EB%8B%B9%20Taiwan">지도에서 현지 후보 검색</a></p></details></section><section id="food"><h2>먹거리·가격 참고</h2><ul><li>삼미식당 연어초밥 NT$300~500 (약 13,500~22,500원)/인, 아종면선 NT$70~100 (약 3,150~4,500원), 버블티 NT$60~120 (약 2,700~5,400원)</li><li>스린 야시장 4인 NT$1,000~1,500 (약 45,000~67,500원): 닭튀김 NT$90~120 (약 4,050~5,400원), 큐브 스테이크 NT$100~200 (약 4,500~9,000원), 굴전 NT$70~100 (약 3,150~4,500원), 후추빵 NT$60~80 (약 2,700~3,600원)</li><li>스펀 천등 NT$200~350 (약 9,000~15,750원)/개</li><li>지우펀 타로볼·땅콩 아이스크림 NT$50~100 (약 2,250~4,500원), 찻집 NT$300~500 (약 13,500~22,500원)/인, 마지막 날 딘타이펑 샤오롱바오</li><li>가격은 기존 계획 추정치이며 영업·가격 확인 필요</li></ul></section><section id="taipei-cctv">
+<h2>타이베이 실시간 CCTV</h2>
+<p><a href="https://www.taiwan.net.tw/m1.aspx?sNo=0042331&amp;uid=25000&amp;keystring=">대만 관광청 · 다다오청 선착장 라이브 카메라</a>.
+외출 전에 강변의 비와 시야를 확인할 때 참고. 카메라 위치는 숙소 앞이 아니므로 시먼딩 현지 날씨와 예보는 별도로 확인.</p>
+</section><section id="rain"><h2>우천 대안</h2><ul><li>DAY 1 보피랴오 생략, 시먼딩 실내 쇼핑</li><li>DAY 2 타이베이 지하상가·중산 쇼핑 및 스린 야시장 실내 식사</li><li>DAY 3 천등 취소 또는 지우펀 찻집 중심, 심한 비에는 화산1914·카페·실내 쇼핑</li><li>DAY 4 신이 쇼핑몰·실내 식사</li><li>공항 이동 시각 유지</li></ul><h3>긴급 대응</h3><p>경찰 110 · 소방/구급 119. 여권 분실 시 주타이베이 대한민국 대표부 및 여행자보험사에 연락.</p></section><section id="budget"><h2>4인 여행 비용</h2><p>항공권 제외 1,570,000원 · 숙소 금액은 예산 상한. 실제 항공권 및 마일리지는 개인 입력.</p><p>숙박비는 45만 원 임시 적용. 항공권을 입력하면 전체 비용과 1인 평균을 자동 계산합니다.</p>
+<fieldset id="tour-budget"><legend>3일차 교통 및 추가 비용</legend>
+<label><input id="tour-enabled" type="checkbox" checked> 일일투어 이용</label>
+<p>투어를 이용하면 기존 근교 교통비 입력값을 보존하고 전체 합계에서 대신 투어료와 집결·복귀비를 적용합니다.</p>
+<label>1인 가격 <input id="tour-price" type="number" min="0" value="11000"></label>
+<label>인원 <input id="tour-count" type="number" min="1" value="4"></label>
+<label>실제 결제액 (선택, 할인 반영 후) <input id="tour-actual" type="number" min="0"></label>
+<label>할인 <input id="tour-discount" type="number" min="0" value="0"></label>
+<label>집결 장소 이동비 <input id="tour-out" type="number" min="0" value="2000"></label>
+<label>숙소 복귀비 <input id="tour-back" type="number" min="0" value="2000"></label>
+<label><input id="tour-entry" type="checkbox"> 예류 입장료 포함</label>
+<label><input id="tour-lantern" type="checkbox"> 천등 포함</label>
+<label><input id="tour-meal" type="checkbox"> 식사 포함</label>
+<label>기존 관광비에 포함된 천등 예산 <input id="tour-lantern-budget" type="number" min="0" value="0"></label>
+<label>기존 식비에 포함된 투어 식사 예산 <input id="tour-meal-budget" type="number" min="0" value="0"></label>
+<p>포함 항목을 선택하면 위에 입력한 중복 예산만 기존 관광비·식비에서 차감합니다.</p>
+<label><input id="tour-tea" type="checkbox"> 찻집 비용을 별도로 합산</label>
+<label>찻집 비용 <input id="tour-tea-cost" type="number" min="0" value="54000"></label>
+<p>투어료 <output id="tour-fee"></output>원 · 적용 3일차 교통비 <output id="tour-transport"></output>원</p>
+</fieldset>
+<fieldset id="trip-tools"><legend>환율 및 식비 계산</legend>
+<p>계획 환율은 1 TWD당 45원. 실제 환율과 수수료에 맞게 직접 조정.</p>
+<label>1 TWD당 원 <input id="trip-fx" type="number" min="1" step="0.01" value="45"></label>
+<label>대만달러 <input id="trip-twd" type="number" min="0" step="0.01" value="0"></label>
+<label>원화 <input id="trip-krw" type="number" min="0" value="0"></label>
+<label>1인 1끼 TWD <input id="meal-unit" type="number" min="0" value="200"></label>
+<label>인원 <input id="meal-people" type="number" min="1" value="4"></label>
+<label>식사 횟수 <input id="meal-count" type="number" min="0" value="1"></label>
+<p>식비 추정 <output id="meal-estimate"></output>원</p>
+<button type="button" id="meal-apply">전체 식비에 이 금액 입력</button>
+</fieldset>
+<div id="costrows"></div><p>합계 <strong id="total"></strong>원 / 1인 <strong id="per"></strong>원</p><p>마일리지 <input id="miles" min="0" type="number" value="0"/></p><button id="reset">초기화</button><p>입력값은 이 브라우저에만 저장됩니다.</p></section><section id="prep"><h2>여행 준비</h2><label><input id="c0" type="checkbox"/>여권 유효기간</label><label><input id="c1" type="checkbox"/>숙소 예약·주소·12시 짐 보관·15시 체크인 확인</label><label><input id="c2" type="checkbox"/>온라인 입국신고 TWAC</label><label><input id="c3" type="checkbox"/>이지카드 4장 및 환전</label><label><input id="c4" type="checkbox"/>eSIM·보험</label><label><input id="c5" type="checkbox"/>110V 어댑터·우산</label><label><input id="c6" type="checkbox"/>핑시선·965 운행 확인</label><label><input id="c7" type="checkbox"/>귀국편 터미널 확인</label><label><input id="c8" type="checkbox"/>숙소 실제 결제금액 확인</label><label><input id="c9" type="checkbox"/>숙소 합법 등록 및 안전 확인</label><label><input id="c10" type="checkbox"/>메인역 수하물 보관소 확인</label><label><input id="c11" type="checkbox"/>칫솔·치약 준비</label><label><input id="c12" type="checkbox"/>인천공항 심야 귀가 교통 확인</label><h3>교통·예약 공식 링크</h3><p></p><p><a href="https://english.metro.taipei/">타이베이 MRT</a></p><p><a href="https://www.railway.gov.tw/">TRA 기차</a></p><p><a href="https://ebus.gov.taipei/">버스</a></p><p><a href="https://www.tymetro.com.tw/">공항철도</a></p><p><a href="https://twac.immigration.gov.tw/">입국신고</a></p><p>이지카드는 1인 1장. MRT는 승하차 태그. 전용 차량·온천 제외. 모든 관광 시간은 현지시간 계획치. 사진은 온라인 외부 이미지이며 연결 제한 시 출처 링크를 이용.</p></section><script>document.querySelectorAll("#prep input[type=checkbox]").forEach(x=>{try{x.checked=localStorage.getItem("trip23"+x.id)==="1";x.onchange=()=>{localStorage.setItem("trip23"+x.id,x.checked?"1":"0")}}catch(e){}})</script><script>
+function applyTourBudget(base, root) {
+  const g = id => document.getElementById('tour-' + id);
+  const n = id => Math.max(0, Number(g(id).value) || 0);
+  const on = g('enabled').checked;
+  const legacy = Math.max(0, Number(root.querySelector('[data-i="4"]').value) || 0);
+  const fee = g('actual').value === '' ? Math.max(0, n('price') * Math.trunc(n('count')) - n('discount')) : n('actual');
+  const transport = on ? fee + n('out') + n('back') : legacy;
+  const entry = on && !g('entry').checked ? 21600 : 0;
+  const overlap = (flag, index) => on && g(flag).checked ? Math.min(n(flag + '-budget'), Math.max(0, Number(root.querySelector('[data-i="' + index + '"]').value) || 0)) : 0;
+  const tea = g('tea').checked ? n('tea-cost') : 0;
+  g('fee').textContent = (on ? fee : 0).toLocaleString('ko-KR');
+  g('transport').textContent = transport.toLocaleString('ko-KR');
+  return base - legacy + transport + entry + tea - overlap('lantern', 7) - overlap('meal', 5);
+}
+const defaults=[["항공권 (직접 입력)", 0], ["숙소 3박", 450000], ["공항 왕복 교통", 80000], ["시내 MRT·택시", 70000], ["스펀·지우펀 교통", 100000], ["식사", 360000], ["카페·간식", 80000], ["관광·체험", 150000], ["통신", 40000], ["보험", 40000], ["쇼핑", 200000]];const root=document.getElementById('costrows');const fmt=n=>n.toLocaleString('ko-KR');function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}function load(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}};defaults.forEach(([name,v],i)=>{let l=document.createElement('label');l.textContent=name+' ';let x=document.createElement('input');x.type='number';x.min=0;x.value=load('tw24cost'+i,v);x.dataset.i=i;l.append(x);root.append(l);x.addEventListener('input',()=>{store('tw24cost'+i,x.value);calc()})});function calc(){let n=[...root.querySelectorAll('input')].reduce((a,x)=>a+Math.max(0,Number(x.value)||0),0);n=applyTourBudget(n,root);document.getElementById('total').textContent=fmt(n);document.getElementById('per').textContent=fmt(Math.round(n/4))}let m=document.getElementById('miles');m.value=load('tw24miles',0);m.oninput=()=>store('tw24miles',m.value);document.getElementById('reset').onclick=()=>{root.querySelectorAll('input').forEach((x,i)=>{x.value=defaults[i][1];store('tw24cost'+i,x.value)});m.value=0;store('tw24miles',0);calc()};for (const input of document.querySelectorAll('#tour-budget input')) {
+  const key = 'tw271-' + input.id;
+  const saved = load(key, null);
+  const checkbox = input.type === 'checkbox';
+  const property = checkbox ? 'checked' : 'value';
+  const initial = input[property];
+  if (saved !== null) input[property] = checkbox ? saved === 'true' : saved;
+  input.addEventListener('input', () => { store(key, input[property]); calc(); });
+  document.getElementById('reset').addEventListener('click', () => {
+    input[property] = initial; store(key, initial); calc();
+  });
+}
+calc();</script><style>#costrows label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}#costrows input,#miles{width:120px;padding:8px;border:1px solid #aab;border-radius:6px}button{padding:10px} @media(prefers-color-scheme:dark){body,nav{background:#152522;color:#e8f4ef}section{background:#20332e;color:#e8f4ef}a{color:#12453a}}</style>
+<script>
+const catalogSearch = document.getElementById('catalog-search');
+const catalogItems = document.querySelectorAll('[data-catalog-item]');
+catalogSearch.addEventListener('input', () => {
+  const query = catalogSearch.value.trim().toLocaleLowerCase();
+  for (const item of catalogItems) item.hidden = !item.textContent.toLocaleLowerCase().includes(query);
+});
+const fare = [[[476,476],[900,1300]],[[360,680],[1000,1500]],[[180,320],[700,1000]],[[360,360],[1200,1800]]];
+const transitMinutes = [[[90,120],[60,90]],[[150,210],[50,70]],[[70,120],[40,60]],[[80,100],[50,80]]];
+const legs = Array.from(document.querySelectorAll('[data-leg]'));
+const rate = document.getElementById('fallback-rate');
+function rangeFor(matrix) {
+  return legs.reduce(([low, high], leg, i) => {
+    const [a,b] = matrix[i][Number(leg.value) === 1 ? 1 : 0];
+    return [low+a, high+b];
+  }, [0,0]);
+}
+function fallbackCost() {
+  const [min,max] = rangeFor(fare);
+  const [fast,slow] = rangeFor(transitMinutes);
+  const fx = Math.max(1,Number(rate.value)||45);
+  document.getElementById('fallback-total').textContent =
+    '4인 NT$' + fmt(min) + '~' + fmt(max) + ' (약 ' + fmt(Math.round(min*fx)) + '~' + fmt(Math.round(max*fx)) + '원) · 이동 ' + fast + '~' + slow + '분';
+}
+for (const input of [...legs,rate]) {
+  const key = 'tw271-fallback-' + (input.dataset.leg ?? 'rate');
+  input.value = load(key,input.value);
+  input.addEventListener('input', () => { store(key,input.value); fallbackCost(); });
+}
+fallbackCost();
+const byId = id => document.getElementById(id);
+const toolFields = Array.from(document.querySelectorAll('#trip-tools input'));
+const positive = id => Math.max(0, Number(byId(id).value) || 0);
+let rateDirection = load('tw271-fx-direction', 'trip-twd');
+function updateTools() {
+  const fx = positive('trip-fx') || 45;
+  if (rateDirection === 'trip-krw') byId('trip-twd').value = (positive('trip-krw') / fx).toFixed(2);
+  else byId('trip-krw').value = Math.round(positive('trip-twd') * fx);
+  const total = Math.round(positive('meal-unit') * Math.floor(positive('meal-people')) * Math.floor(positive('meal-count')) * fx);
+  byId('meal-estimate').textContent = fmt(total);
+  for (const input of toolFields) store('tw271-' + input.id, input.value);
+  return total;
+}
+for (const input of toolFields) {
+  input.value = load('tw271-' + input.id, input.value);
+  input.addEventListener('input', () => {
+    if (input.id === 'trip-krw' || input.id === 'trip-twd') {
+      rateDirection = input.id; store('tw271-fx-direction', rateDirection);
+    }
+    updateTools();
+  });
+}
+byId('meal-apply').addEventListener('click', () => {
+  const meal = document.querySelector('#costrows [data-i="5"]');
+  meal.value = updateTools();
+  meal.dispatchEvent(new Event('input'));
+});
+updateTools();
+for (const input of document.querySelectorAll('[data-tour-check]')) {
+  const key = 'tw271-tour-check-' + input.dataset.tourCheck;
+  try { input.checked = localStorage.getItem(key) === 'true'; } catch {}
+  input.addEventListener('change', () => {
+    try { localStorage.setItem(key, String(input.checked)); } catch {}
+  });
+}
+</script>
+
+<style>
+@media screen and (max-width: 480px) {
+ #d2 td, #d2 th { padding: 6px 4px; overflow-wrap: anywhere; }
+ #tour-budget label { display: block; margin: 8px 0; }
+ #tour-budget input[type=number] { max-width: 100%; box-sizing: border-box; }
+}
+@media print {
+ nav, button, #tour-budget, #trip-tools, #costrows, #miles { display: none !important; }
+ body { max-width: none; margin: 0; background: white !important; color: #172321 !important; }
+ main { margin: 0; max-width: none; }
+ section { margin: 14px 0; border: 0; box-shadow: none; background: white !important; color: #172321 !important; }
+ #d0, #d1, #d2, #d3 { break-before: page; }
+ h2, h3, caption { break-after: avoid; }
+ tr, figure { break-inside: avoid; }
+ figure img { max-height: 120px; object-fit: contain; }
+}
+</style></main>
+</html>
+
+<script>
+{
+  const mobileNav = document.querySelector('.mobile-nav');
+  const menu = mobileNav.querySelector('details');
+  let previousY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < 80 || y < previousY - 8) mobileNav.classList.remove('is-hidden');
+    if (y > 80 && y > previousY + 8 && !menu.open && !mobileNav.matches(':focus-within')) {
+      mobileNav.classList.add('is-hidden');
+    }
+    if (Math.abs(y - previousY) > 8) previousY = y;
+  }, {passive:true});
+  mobileNav.addEventListener('click', event => {
+    if (event.target.closest('a')) menu.open = false;
+  });
+  mobileNav.addEventListener('focusin', () => mobileNav.classList.remove('is-hidden'));
+  mobileNav.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+}
+</script>
+
+<script>
+{
+  const groups = [["일정", [["overview", "전체 일정"], ["d0", "1일차"], ["d1", "2일차"], ["d2", "3일차"], ["d3", "4일차"]]], ["교통", [["arrival-guide", "공항·입국"], ["transport", "교통 안내"], ["taiwan-transit", "대중교통·요금"]]], ["숙소", [["stay", "숙소 안내"], ["luggage-storage", "짐 보관소"]]], ["대만·12월", [["taiwan-intro", "대만·12월"]]], ["관광·음식·문화", [["taiwan-highlights", "관광·음식·문화"]]], ["음식도감", [["food-catalog", "음식도감"], ["food", "먹거리·가격"]]], ["비용·준비", [["budget", "비용 계산기"], ["prep", "여행 준비"], ["rain", "우천 대안"], ["taipei-cctv", "실시간 CCTV"]]]];
+  const main = document.querySelector('main');
+  const sections = Array.from(main.querySelectorAll(':scope > section[id]'));
+  const locationBar = document.querySelector('.guide-location');
+  const pageName = locationBar.querySelector('p');
+  const subnav = locationBar.querySelector('div');
+  const navLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+  const mobileNav = document.querySelector('.mobile-nav');
+
+  function renderPage() {
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch {}
+    const target = document.getElementById(id);
+    const page = sections.find(section => section.contains(target)) || sections.find(section => section.id === 'overview');
+    const [group, pages] = groups.find(([, entries]) => entries.some(([key]) => key === page.id));
+    const [, current] = pages.find(([key]) => key === page.id);
+    for (const section of sections) section.hidden = section !== page;
+    pageName.textContent = group === current ? current : group + ' › ' + current;
+    subnav.replaceChildren();
+    for (const [key, label] of pages.length > 1 ? pages : []) {
+      const link = document.createElement('a');
+      link.href = '#' + key;
+      link.textContent = label;
+      if (key === page.id) link.setAttribute('aria-current', 'page');
+      subnav.append(link);
+    }
+    for (const link of navLinks) {
+      const key = link.hash.slice(1);
+      const primary = link.parentElement === mobileNav && (group === "일정" ? key === "d0" : pages[0][0] === key);
+      if (link.getAttribute('href') === '#') { if (!id) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); } else if (id && (key === page.id || primary)) link.setAttribute('aria-current', primary && key !== page.id ? 'location' : 'page');
+      else link.removeAttribute('aria-current');
+    }
+    mobileNav.classList.remove('is-hidden');
+    requestAnimationFrame(() => {
+      if (target && target !== page && page.contains(target)) {
+        target.scrollIntoView();
+        window.scrollBy(0, -95);
+      } else {
+        // Keep the current-location line above the section visible after navigation.
+        window.scrollTo(0, 0);
+      }
+    });
+  }
+  window.addEventListener('hashchange', renderPage);
+  renderPage();
+}
+</script>
